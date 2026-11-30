@@ -3,7 +3,7 @@
   "name": "Remote Services",
   "type": "mitre_technique",
   "tactics": ["TA0008"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["Linux", "macOS", "Windows", "IaaS", "ESXi"],
   "brief": {
     "en": "Adversaries may use valid credentials to log into remote services (RDP, SSH, SMB, WinRM) and move laterally across the network.",
     "pt": "Adversários podem usar credenciais válidas para se conectar a serviços remotos (RDP, SSH, SMB, WinRM) e mover-se lateralmente pela rede.",

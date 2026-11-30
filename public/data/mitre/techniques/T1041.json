@@ -3,7 +3,7 @@
   "name": "Exfiltration Over C2 Channel",
   "type": "mitre_technique",
   "tactics": ["TA0010"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["ESXi", "Linux", "macOS", "Windows"],
   "brief": {
     "en": "Adversaries may steal data by using the already-established command-and-control channel, instead of a separate exfiltration channel.",
     "pt": "Adversários podem furtar dados usando o mesmo canal de comando e controle já estabelecido, em vez de um canal separado de exfiltração.",

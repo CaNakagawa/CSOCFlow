@@ -3,7 +3,7 @@
   "name": "Process Injection",
   "type": "mitre_technique",
   "tactics": ["TA0004", "TA0005"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["Linux", "macOS", "Windows"],
   "brief": {
     "en": "Adversaries may inject code into legitimate processes to execute in their context, evading process-based defenses and potentially elevating privileges.",
     "pt": "Adversários podem injetar código em processos legítimos para executar em seu contexto, evitando defesas baseadas em detecção de processo e possivelmente elevando privilégios.",

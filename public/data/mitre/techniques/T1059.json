@@ -3,7 +3,7 @@
   "name": "Command and Scripting Interpreter",
   "type": "mitre_technique",
   "tactics": ["TA0002"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["Containers", "ESXi", "IaaS", "Identity Provider", "Linux", "macOS", "Network Devices", "Office Suite", "SaaS", "Windows"],
   "brief": {
     "en": "Adversaries may abuse command and script interpreters (PowerShell, cmd, bash, Python, etc.) to execute commands, scripts or binaries.",
     "pt": "Adversários podem abusar de interpretadores de comando e script (PowerShell, cmd, bash, Python etc.) para executar comandos, scripts ou binários.",

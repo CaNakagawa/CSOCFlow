@@ -5,13 +5,7 @@
   "tactics": [
     "TA0001"
   ],
-  "platforms": [
-    "Windows",
-    "Linux",
-    "macOS",
-    "Office 365",
-    "Google Workspace"
-  ],
+  "platforms": ["Identity Provider", "Linux", "macOS", "Office Suite", "SaaS", "Windows"],
   "brief": {
     "en": "Adversaries may send phishing messages to gain access to systems, typically containing malicious attachments or links.",
     "pt": "Adversários podem enviar mensagens de phishing para obter acesso a sistemas, geralmente contendo anexos ou links maliciosos.",

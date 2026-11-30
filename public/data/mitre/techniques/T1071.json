@@ -3,7 +3,7 @@
   "name": "Application Layer Protocol",
   "type": "mitre_technique",
   "tactics": ["TA0011"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["Linux", "macOS", "Windows", "Network Devices", "ESXi"],
   "brief": {
     "en": "Adversaries may communicate with compromised systems using application layer protocols (HTTP, HTTPS, DNS, etc.) to blend in with normal network traffic.",
     "pt": "Adversários podem se comunicar com sistemas comprometidos usando protocolos de camada de aplicação (HTTP, HTTPS, DNS etc.) para se misturar com o tráfego normal da rede.",

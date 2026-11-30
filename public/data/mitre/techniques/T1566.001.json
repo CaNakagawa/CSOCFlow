@@ -3,7 +3,7 @@
   "name": "Spearphishing Attachment",
   "type": "mitre_subtechnique",
   "tactics": ["TA0001"],
-  "platforms": ["Windows", "Linux", "macOS", "Office 365", "Google Workspace"],
+  "platforms": ["Linux", "macOS", "Windows"],
   "brief": {
     "en": "A phishing variant where the initial access vector is a malicious attachment sent by email, targeted at a specific victim.",
     "pt": "Uma variante de phishing em que o vetor de acesso inicial é um anexo malicioso enviado por e-mail, direcionado a um alvo específico.",

@@ -3,7 +3,7 @@
   "name": "Account Manipulation",
   "type": "mitre_technique",
   "tactics": ["TA0003", "TA0004"],
-  "platforms": ["Windows", "Linux", "macOS", "Azure AD", "Office 365", "SaaS", "IaaS", "Google Workspace"],
+  "platforms": ["Containers", "ESXi", "IaaS", "Identity Provider", "Linux", "macOS", "Network Devices", "Office Suite", "SaaS", "Windows"],
   "brief": {
     "en": "Adversaries may manipulate accounts to maintain access to a compromised environment, changing permissions, credentials or account properties (including creating and deleting accounts).",
     "pt": "Adversários podem manipular contas para manter o acesso a um ambiente comprometido, alterando permissões, credenciais ou propriedades de uma conta (incluindo a criação e exclusão de contas).",

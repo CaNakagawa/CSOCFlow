@@ -3,7 +3,7 @@
   "name": "Data Encrypted for Impact",
   "type": "mitre_technique",
   "tactics": ["TA0040"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["ESXi", "IaaS", "Linux", "macOS", "Windows"],
   "brief": {
     "en": "Adversaries may encrypt data on target systems to disrupt availability, typically demanding a ransom for the decryption key (ransomware).",
     "pt": "Adversários podem criptografar dados em sistemas alvo para interromper a disponibilidade, tipicamente exigindo resgate para a chave de descriptografia (ransomware).",

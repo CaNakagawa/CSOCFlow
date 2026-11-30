@@ -5,17 +5,7 @@
   "tactics": [
     "TA0006"
   ],
-  "platforms": [
-    "Linux",
-    "Windows",
-    "macOS",
-    "Network",
-    "Containers",
-    "IaaS",
-    "SaaS",
-    "Office Suite",
-    "Identity Provider"
-  ],
+  "platforms": ["Containers", "ESXi", "IaaS", "Identity Provider", "Linux", "macOS", "Network Devices", "Office Suite", "SaaS", "Windows"],
   "brief": {
     "en": "Adversaries use a list of known or common passwords, repeatedly trying them against one or a few accounts until one succeeds.",
     "pt": "Adversários utilizam uma lista de senhas conhecidas ou comuns, tentando repetidamente contra uma ou poucas contas até obter sucesso.",

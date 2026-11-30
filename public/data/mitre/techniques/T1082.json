@@ -3,7 +3,7 @@
   "name": "System Information Discovery",
   "type": "mitre_technique",
   "tactics": ["TA0007"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["ESXi", "IaaS", "Linux", "macOS", "Network Devices", "Windows"],
   "brief": {
     "en": "Adversaries may try to get detailed information about the operating system and hardware, including version, patches, architecture and configuration.",
     "pt": "Adversários podem tentar obter informações detalhadas sobre o sistema operacional e hardware, incluindo versão, patches, arquitetura e configurações.",
