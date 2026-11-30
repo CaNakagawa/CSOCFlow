@@ -3,7 +3,7 @@
   "name": "Obfuscated Files or Information",
   "type": "mitre_technique",
   "tactics": ["TA0005"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["ESXi", "Linux", "macOS", "Network Devices", "Windows"],
   "brief": {
     "en": "Adversaries may try to make an executable file or piece of information harder to discover or analyze by obfuscating its content (encoding, packing, encryption).",
     "pt": "Adversários podem tentar tornar um arquivo ou informação executável mais difícil de descobrir ou analisar, ofuscando seu conteúdo (codificação, empacotamento, criptografia).",

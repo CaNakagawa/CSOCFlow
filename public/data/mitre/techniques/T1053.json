@@ -3,7 +3,7 @@
   "name": "Scheduled Task/Job",
   "type": "mitre_technique",
   "tactics": ["TA0002", "TA0003", "TA0004"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["Containers", "ESXi", "Linux", "macOS", "Network Devices", "Windows"],
   "brief": {
     "en": "Adversaries may abuse task scheduling features (Windows Task Scheduler, cron, launchd) to run programs automatically at a specific time or event.",
     "pt": "Adversários podem abusar de recursos de agendamento de tarefas (Agendador de Tarefas do Windows, cron, launchd) para executar programas automaticamente em um horário ou evento específico.",

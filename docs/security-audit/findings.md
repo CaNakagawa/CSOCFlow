@@ -7,13 +7,13 @@ Method: `ai_sec.md` (8-phase evidence-based AppSec audit). Canonical source: `fi
 
 One low-severity confirmed finding and one low item to validate. Imported investigation files can set a node's imageSrc to any string, and the canvas renders it as <img src>: opening a shared file makes the analyst's browser fetch an attacker-chosen URL, revealing their IP address and the moment the file was opened. There is no CSP to stop it. This is a privacy and OPSEC issue for a SOC tool, not code execution. The second item: zod 4.4.x, which validates imported files, is below the fix for a memory-exhaustion advisory; a crafted file could crash the importing tab. Everything else checked out: the HTML report escapes every text field, imported use-case links are limited to http(s), and Navigator layers only add technique ids that exist in the local knowledge base.
 
-| Severity | Count |
-|---|---|
-| CRITICAL | 0 |
-| HIGH | 0 |
-| MEDIUM | 0 |
-| LOW | 2 |
-| INFORMATIONAL | 0 |
+| Severity      | Count |
+| ------------- | ----- |
+| CRITICAL      | 0     |
+| HIGH          | 0     |
+| MEDIUM        | 0     |
+| LOW           | 2     |
+| INFORMATIONAL | 0     |
 
 Confirmed: 1 · Validation required: 1
 
@@ -47,10 +47,10 @@ No server. The realistic attacker is whoever supplies a file the analyst imports
 
 ## Findings
 
-| ID | Severity | Status | Title |
-|---|---|---|---|
-| SEC-DEPS-001 | LOW | VALIDATION REQUIRED | zod 4.4.x validates imported files and is below the memory-exhaustion fix |
-| SEC-PRIV-001 | LOW | CONFIRMED | Imported investigation can make the browser load a remote image (tracking beacon) |
+| ID           | Severity | Status              | Title                                                                             |
+| ------------ | -------- | ------------------- | --------------------------------------------------------------------------------- |
+| SEC-DEPS-001 | LOW      | VALIDATION REQUIRED | zod 4.4.x validates imported files and is below the memory-exhaustion fix         |
+| SEC-PRIV-001 | LOW      | CONFIRMED           | Imported investigation can make the browser load a remote image (tracking beacon) |
 
 ## SEC-DEPS-001 — zod 4.4.x validates imported files and is below the memory-exhaustion fix
 
@@ -62,7 +62,7 @@ Category: Dependencies and supply chain
 Affected component: Import parsers (investigation, use case)  
 File: package.json; package-lock.json; src/features/use-cases/import/parseUseCase.ts  
 Lines: package.json:34 "zod": "^4.4.3"; parseUseCase.ts:49-50 (constrained arrays .min(1))  
-Function/Route: parseUseCase(), investigationSchema.safeParse()  
+Function/Route: parseUseCase(), investigationSchema.safeParse()
 
 Evidence:
 
@@ -111,7 +111,7 @@ Category: Input validation / privacy (outbound request from untrusted data)
 Affected component: Investigation import -> canvas image node  
 File: src/features/investigation/repository/investigationZodSchema.ts; src/features/canvas/components/Canvas.tsx; src/features/canvas/nodeTypes/ImageNode.tsx; index.html  
 Lines: investigationZodSchema.ts:41; Canvas.tsx:408; ImageNode.tsx:37; index.html (no CSP meta)  
-Function/Route: investigationSchema node.imageSrc -> toFlowNodes data.src -> ImageNode  
+Function/Route: investigationSchema node.imageSrc -> toFlowNodes data.src -> ImageNode
 
 Evidence:
 
@@ -163,20 +163,20 @@ Unit test: importing a node with imageSrc 'https://example.com/x.png' is rejecte
 
 ## Coverage report
 
-| Area | Result | Detail |
-|---|---|---|
-| Discovery | Reviewed | 236 tracked files; stack, deploy (GitHub Pages via Actions), import/export paths. |
-| A. Authentication | NOT APPLICABLE | No accounts or server. |
-| B. Authorization | NOT APPLICABLE | Single-user browser app. |
-| C. Secrets | Reviewed | Source, workflows (only GITHUB_TOKEN-scoped Pages permissions), data files and history: none. The 2026-10-21 commit removed a LAN address and a laptop path from public files. |
-| D. Injection | Reviewed | 3 import parsers, all zod-validated; fetch() only to same-origin knowledge files and demo cases. |
-| E. XSS | Reviewed | 5 sinks: 3 <a href> (2 restricted to http(s) at import, 1 from shipped knowledge data), 1 innerHTML (escaped report HTML), 1 <img src> (SEC-PRIV-001, no script execution). |
-| F. Browser security | Reviewed (live) | GitHub Pages: HTTPS; no CSP (cannot set headers; a meta CSP is possible). Contributes to SEC-PRIV-001. |
-| G. Logging | NOT APPLICABLE | No server; no telemetry. |
-| H. Dependencies | Reviewed | zod (SEC-DEPS-001); image-size via pptxgenjs (high, own PNGs only: not reachable); dompurify via jspdf (low, jsPDF.html() not used). |
-| I. Deployment / config | Reviewed | deploy.yml uses pages: write, id-token: write scoped to the deploy job; actions pinned by major tag. |
-| J. Backup / recovery | NOT VERIFIABLE FROM REPOSITORY | Investigations live in the browser's IndexedDB; JSON export is the user's backup. |
-| Phase 4 AI security | NOT APPLICABLE | No AI components in the app. |
+| Area                   | Result                         | Detail                                                                                                                                                                         |
+| ---------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Discovery              | Reviewed                       | 236 tracked files; stack, deploy (GitHub Pages via Actions), import/export paths.                                                                                              |
+| A. Authentication      | NOT APPLICABLE                 | No accounts or server.                                                                                                                                                         |
+| B. Authorization       | NOT APPLICABLE                 | Single-user browser app.                                                                                                                                                       |
+| C. Secrets             | Reviewed                       | Source, workflows (only GITHUB_TOKEN-scoped Pages permissions), data files and history: none. The 2026-10-21 commit removed a LAN address and a laptop path from public files. |
+| D. Injection           | Reviewed                       | 3 import parsers, all zod-validated; fetch() only to same-origin knowledge files and demo cases.                                                                               |
+| E. XSS                 | Reviewed                       | 5 sinks: 3 <a href> (2 restricted to http(s) at import, 1 from shipped knowledge data), 1 innerHTML (escaped report HTML), 1 <img src> (SEC-PRIV-001, no script execution).    |
+| F. Browser security    | Reviewed (live)                | GitHub Pages: HTTPS; no CSP (cannot set headers; a meta CSP is possible). Contributes to SEC-PRIV-001.                                                                         |
+| G. Logging             | NOT APPLICABLE                 | No server; no telemetry.                                                                                                                                                       |
+| H. Dependencies        | Reviewed                       | zod (SEC-DEPS-001); image-size via pptxgenjs (high, own PNGs only: not reachable); dompurify via jspdf (low, jsPDF.html() not used).                                           |
+| I. Deployment / config | Reviewed                       | deploy.yml uses pages: write, id-token: write scoped to the deploy job; actions pinned by major tag.                                                                           |
+| J. Backup / recovery   | NOT VERIFIABLE FROM REPOSITORY | Investigations live in the browser's IndexedDB; JSON export is the user's backup.                                                                                              |
+| Phase 4 AI security    | NOT APPLICABLE                 | No AI components in the app.                                                                                                                                                   |
 
 ## Prioritized remediation
 

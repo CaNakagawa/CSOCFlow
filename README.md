@@ -132,10 +132,10 @@ Um detalhe deliberado: **a pontuação de uma camada não vira veredito**. Nela 
 confiança, prioridade — e ler isso como "confirmado malicioso" seria pôr palavras na boca do analista. As técnicas
 chegam como _desconhecido_ e o número é anotado nas observações, para você decidir.
 
-A camada declara a versão do ATT&CK que a base carrega (hoje a **v19**, a que renomeou Defense Evasion para Stealth
-e criou Defense Impairment). O `npm run import:mitre` grava essa versão no manifesto lendo o próprio bundle do
-MITRE, então ela nunca fica para trás dos dados. Um Navigator antigo pode recusar uma camada de uma versão que ele
-não conhece.
+A camada declara a versão do ATT&CK que a base carrega (hoje a **v20**, de outubro de 2026; a v19, de abril de
+2026, foi a que renomeou Defense Evasion para Stealth e criou Defense Impairment). O `npm run import:mitre` grava
+essa versão no manifesto lendo o próprio bundle do MITRE, então ela acompanha os dados importados. Um Navigator
+antigo pode recusar uma camada de uma versão que ele não conhece.
 
 ## Casos de uso
 
@@ -231,7 +231,7 @@ Camadas com responsabilidades isoladas:
 
 ## Base de conhecimento em duas camadas
 
-A biblioteca cobre o catálogo MITRE ATT&CK Enterprise completo (15 táticas e 697 técnicas e subtécnicas), em duas
+A biblioteca cobre o catálogo MITRE ATT&CK Enterprise completo (15 táticas e 706 técnicas e subtécnicas), em duas
 camadas com propósitos diferentes:
 
 - **Camada curada** — um arquivo por técnica em `public/data/mitre/techniques/T*.json`, escrito à mão. Traz o
@@ -245,6 +245,9 @@ Regras que sustentam esse modelo:
 
 - **A curadoria sempre vence.** Os arquivos curados vêm antes do catálogo no `manifest.json` e o carregador
   deduplica por `id`, então a reimportação nunca sobrescreve conteúdo escrito à mão.
+- **Os nomes de plataforma seguem o ATT&CK atual.** A v16 trocou `Azure AD`, `Office 365` e `Google Workspace` por
+  `Identity Provider` e `Office Suite`; a v17 renomeou `Network` para `Network Devices` e adicionou `ESXi`. A camada
+  curada usa os mesmos nomes do catálogo importado.
 - **`investigation_context` é opcional.** Técnicas importadas simplesmente não exibem essas seções, em vez de
   mostrar conteúdo inventado.
 - **`pt` e `de` são opcionais; `en` é obrigatório.** `localize()` cai para o inglês quando falta tradução, de modo

@@ -3,7 +3,7 @@
   "name": "Ingress Tool Transfer",
   "type": "mitre_technique",
   "tactics": ["TA0011"],
-  "platforms": ["Windows", "Linux", "macOS"],
+  "platforms": ["ESXi", "Linux", "macOS", "Network Devices", "Windows"],
   "brief": {
     "en": "Adversaries may transfer tools or other files from an external system into the compromised environment, usually to continue the attack.",
     "pt": "Adversários podem transferir ferramentas ou outros arquivos de um sistema externo para o ambiente comprometido, geralmente para dar continuidade ao ataque.",

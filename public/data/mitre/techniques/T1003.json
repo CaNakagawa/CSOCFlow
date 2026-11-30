@@ -5,11 +5,7 @@
   "tactics": [
     "TA0006"
   ],
-  "platforms": [
-    "Windows",
-    "Linux",
-    "macOS"
-  ],
+  "platforms": ["Linux", "macOS", "Windows"],
   "brief": {
     "en": "Adversaries may try to extract account credentials, in the form of hashes or plaintext passwords, from the operating system (e.g. LSASS, SAM, /etc/shadow).",
     "pt": "Adversários podem tentar extrair credenciais de contas na forma de hashes ou senhas em texto claro a partir do sistema operacional (ex: LSASS, SAM, /etc/shadow).",

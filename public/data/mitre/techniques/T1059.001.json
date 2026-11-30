@@ -3,7 +3,7 @@
   "name": "PowerShell",
   "type": "mitre_subtechnique",
   "tactics": ["TA0002"],
-  "platforms": ["Windows"],
+  "platforms": ["Windows", "Linux", "macOS"],
   "brief": {
     "en": "PowerShell is a legitimate Windows automation tool that can also be used by attackers to run commands, download files and operate without creating traditional executables.",
     "pt": "PowerShell é uma ferramenta legítima de automação do Windows que também pode ser utilizada por atacantes para executar comandos, baixar arquivos e operar sem criar executáveis tradicionais.",

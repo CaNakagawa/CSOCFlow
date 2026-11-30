@@ -69,30 +69,96 @@
     }
   ],
   "strengths": [
-    {"title": "Report HTML escapes every text field", "evidence": "src/features/report/generators/executiveReport.ts:48 escapeHtml() (& < > \") applied to all string interpolations; numeric fields (score, ordinal) are computed by the app (reportFacts.ts:31,38)."},
-    {"title": "Imported links limited to http(s)", "evidence": "src/features/use-cases/import/parseUseCase.ts:27-30 webUrl = z.string().url().refine(/^https?:\\/\\//i) (commit of 2026-10-21, merged)."},
-    {"title": "Navigator layers cannot inject content", "evidence": "attackNavigatorImport.ts: entries mapped to techniques that exist in the local knowledge base; unknown ids reported, not rendered."},
-    {"title": "Schema validation on every import", "evidence": "InvestigationRepository.import() uses investigationSchema; failures raise InvalidInvestigationFileError and nothing is loaded."},
-    {"title": "Pasted images stay local", "evidence": "Canvas.tsx: FileReader.readAsDataURL; no upload."},
-    {"title": "Supply-chain care", "evidence": "dompurify pinned through overrides; image-size advisory assessed (pptxgenjs only receives the app's own PNG captures)."}
+    {
+      "title": "Report HTML escapes every text field",
+      "evidence": "src/features/report/generators/executiveReport.ts:48 escapeHtml() (& < > \") applied to all string interpolations; numeric fields (score, ordinal) are computed by the app (reportFacts.ts:31,38)."
+    },
+    {
+      "title": "Imported links limited to http(s)",
+      "evidence": "src/features/use-cases/import/parseUseCase.ts:27-30 webUrl = z.string().url().refine(/^https?:\\/\\//i) (commit of 2026-10-21, merged)."
+    },
+    {
+      "title": "Navigator layers cannot inject content",
+      "evidence": "attackNavigatorImport.ts: entries mapped to techniques that exist in the local knowledge base; unknown ids reported, not rendered."
+    },
+    {
+      "title": "Schema validation on every import",
+      "evidence": "InvestigationRepository.import() uses investigationSchema; failures raise InvalidInvestigationFileError and nothing is loaded."
+    },
+    {
+      "title": "Pasted images stay local",
+      "evidence": "Canvas.tsx: FileReader.readAsDataURL; no upload."
+    },
+    {
+      "title": "Supply-chain care",
+      "evidence": "dompurify pinned through overrides; image-size advisory assessed (pptxgenjs only receives the app's own PNG captures)."
+    }
   ],
   "coverage": [
-    {"area": "Discovery", "status": "Reviewed", "detail": "236 tracked files; stack, deploy (GitHub Pages via Actions), import/export paths."},
-    {"area": "A. Authentication", "status": "NOT APPLICABLE", "detail": "No accounts or server."},
-    {"area": "B. Authorization", "status": "NOT APPLICABLE", "detail": "Single-user browser app."},
-    {"area": "C. Secrets", "status": "Reviewed", "detail": "Source, workflows (only GITHUB_TOKEN-scoped Pages permissions), data files and history: none. The 2026-10-21 commit removed a LAN address and a laptop path from public files."},
-    {"area": "D. Injection", "status": "Reviewed", "detail": "3 import parsers, all zod-validated; fetch() only to same-origin knowledge files and demo cases."},
-    {"area": "E. XSS", "status": "Reviewed", "detail": "5 sinks: 3 <a href> (2 restricted to http(s) at import, 1 from shipped knowledge data), 1 innerHTML (escaped report HTML), 1 <img src> (SEC-PRIV-001, no script execution)."},
-    {"area": "F. Browser security", "status": "Reviewed (live)", "detail": "GitHub Pages: HTTPS; no CSP (cannot set headers; a meta CSP is possible). Contributes to SEC-PRIV-001."},
-    {"area": "G. Logging", "status": "NOT APPLICABLE", "detail": "No server; no telemetry."},
-    {"area": "H. Dependencies", "status": "Reviewed", "detail": "zod (SEC-DEPS-001); image-size via pptxgenjs (high, own PNGs only: not reachable); dompurify via jspdf (low, jsPDF.html() not used)."},
-    {"area": "I. Deployment / config", "status": "Reviewed", "detail": "deploy.yml uses pages: write, id-token: write scoped to the deploy job; actions pinned by major tag."},
-    {"area": "J. Backup / recovery", "status": "NOT VERIFIABLE FROM REPOSITORY", "detail": "Investigations live in the browser's IndexedDB; JSON export is the user's backup."},
-    {"area": "Phase 4 AI security", "status": "NOT APPLICABLE", "detail": "No AI components in the app."}
+    {
+      "area": "Discovery",
+      "status": "Reviewed",
+      "detail": "236 tracked files; stack, deploy (GitHub Pages via Actions), import/export paths."
+    },
+    { "area": "A. Authentication", "status": "NOT APPLICABLE", "detail": "No accounts or server." },
+    {
+      "area": "B. Authorization",
+      "status": "NOT APPLICABLE",
+      "detail": "Single-user browser app."
+    },
+    {
+      "area": "C. Secrets",
+      "status": "Reviewed",
+      "detail": "Source, workflows (only GITHUB_TOKEN-scoped Pages permissions), data files and history: none. The 2026-10-21 commit removed a LAN address and a laptop path from public files."
+    },
+    {
+      "area": "D. Injection",
+      "status": "Reviewed",
+      "detail": "3 import parsers, all zod-validated; fetch() only to same-origin knowledge files and demo cases."
+    },
+    {
+      "area": "E. XSS",
+      "status": "Reviewed",
+      "detail": "5 sinks: 3 <a href> (2 restricted to http(s) at import, 1 from shipped knowledge data), 1 innerHTML (escaped report HTML), 1 <img src> (SEC-PRIV-001, no script execution)."
+    },
+    {
+      "area": "F. Browser security",
+      "status": "Reviewed (live)",
+      "detail": "GitHub Pages: HTTPS; no CSP (cannot set headers; a meta CSP is possible). Contributes to SEC-PRIV-001."
+    },
+    { "area": "G. Logging", "status": "NOT APPLICABLE", "detail": "No server; no telemetry." },
+    {
+      "area": "H. Dependencies",
+      "status": "Reviewed",
+      "detail": "zod (SEC-DEPS-001); image-size via pptxgenjs (high, own PNGs only: not reachable); dompurify via jspdf (low, jsPDF.html() not used)."
+    },
+    {
+      "area": "I. Deployment / config",
+      "status": "Reviewed",
+      "detail": "deploy.yml uses pages: write, id-token: write scoped to the deploy job; actions pinned by major tag."
+    },
+    {
+      "area": "J. Backup / recovery",
+      "status": "NOT VERIFIABLE FROM REPOSITORY",
+      "detail": "Investigations live in the browser's IndexedDB; JSON export is the user's backup."
+    },
+    {
+      "area": "Phase 4 AI security",
+      "status": "NOT APPLICABLE",
+      "detail": "No AI components in the app."
+    }
   ],
   "recommendations": [
-    {"priority": "P2", "text": "Restrict imageSrc to data:image URLs on import and add a meta CSP (default-src 'self'; img-src 'self' data: blob:).", "finding_ids": ["SEC-PRIV-001"]},
-    {"priority": "P3", "text": "Bump zod to ^4.6.6 and add an import size limit.", "finding_ids": ["SEC-DEPS-001"]}
+    {
+      "priority": "P2",
+      "text": "Restrict imageSrc to data:image URLs on import and add a meta CSP (default-src 'self'; img-src 'self' data: blob:).",
+      "finding_ids": ["SEC-PRIV-001"]
+    },
+    {
+      "priority": "P3",
+      "text": "Bump zod to ^4.6.6 and add an import size limit.",
+      "finding_ids": ["SEC-DEPS-001"]
+    }
   ],
   "limitations": [
     "Static review; the import flows were not exercised in a browser in this round.",
