@@ -60,18 +60,21 @@ function hasSuccessAfterFailures(ctx: EngineContext): boolean {
   const successes = events.filter((e) => e.fields.result === 'success')
   if (failures.length === 0 || successes.length === 0) return false
 
-  const latestFailureTime = failures
+  const failureTimes = failures
     .map((e) => (typeof e.fields.timestamp === 'string' ? Date.parse(e.fields.timestamp) : NaN))
     .filter((t) => !Number.isNaN(t))
-  const earliestSuccessTime = successes
+  const successTimes = successes
     .map((e) => (typeof e.fields.timestamp === 'string' ? Date.parse(e.fields.timestamp) : NaN))
     .filter((t) => !Number.isNaN(t))
 
-  if (latestFailureTime.length === 0 || earliestSuccessTime.length === 0) {
+  if (failureTimes.length === 0 || successTimes.length === 0) {
     // Timestamps not available on both sides: fall back to presence of both event kinds.
     return true
   }
-  return Math.min(...earliestSuccessTime) >= Math.min(...latestFailureTime)
+  // The latest success is what matters, compared with the first failed attempt:
+  // a legitimate login before the attack (or an earlier success) must not hide
+  // the successful authentication that followed the failures.
+  return Math.max(...successTimes) >= Math.min(...failureTimes)
 }
 
 type FactResolver = (ctx: EngineContext) => unknown
