@@ -389,7 +389,7 @@ export const en = {
   'canvas.menucollapseSubtechniques': 'Collapse subtechniques',
   'canvas.textPlaceholder': 'Type here...',
   'canvas.labelPlaceholder': 'Name this element',
-  'canvas.textEditHint': 'Double-click to edit',
+  'canvas.textEditHint': 'Double-click to edit (F2)',
   'canvas.selectAllHint': 'Select everything (Ctrl+A)',
   'canvas.group': 'Group',
   'canvas.ungroup': 'Ungroup',

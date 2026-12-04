@@ -393,7 +393,7 @@ export const de: Record<TranslationKey, string> = {
   'canvas.menucollapseSubtechniques': 'Subtechniken einklappen',
   'canvas.textPlaceholder': 'Hier tippen...',
   'canvas.labelPlaceholder': 'Element benennen',
-  'canvas.textEditHint': 'Zum Bearbeiten doppelklicken',
+  'canvas.textEditHint': 'Zum Bearbeiten doppelklicken (F2)',
   'canvas.selectAllHint': 'Alles auswählen (Strg+A)',
   'canvas.group': 'Gruppieren',
   'canvas.ungroup': 'Gruppierung aufheben',

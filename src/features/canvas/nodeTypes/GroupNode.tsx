@@ -12,6 +12,9 @@ export interface GroupNodeData extends Record<string, unknown> {
   height: number
   /** A colour picked by hand. */
   color?: string
+  /** The canvas asked, from the keyboard, to edit this element. */
+  renaming?: boolean
+  onRenameEnd?: () => void
 }
 
 const MIN_SIZE = { width: 160, height: 120 }
@@ -23,17 +26,24 @@ const MIN_SIZE = { width: 160, height: 120 }
  * so dragging the group moves them all and dragging one on its own still works.
  */
 export function GroupNode({ data, selected }: NodeProps) {
-  const { label, nodeId, width, height, color } = data as unknown as GroupNodeData
+  const { label, nodeId, width, height, color, renaming, onRenameEnd } =
+    data as unknown as GroupNodeData
   const { t } = useI18n()
   const updateNodeLabel = useInvestigationStore((s) => s.updateNodeLabel)
   const resizeNode = useInvestigationStore((s) => s.resizeNode)
   const ungroupNode = useInvestigationStore((s) => s.ungroupNode)
   const [editing, setEditing] = useState(false)
+  const editorOpen = editing || Boolean(renaming)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (editing) inputRef.current?.select()
-  }, [editing])
+    if (editorOpen) inputRef.current?.select()
+  }, [editorOpen])
+
+  function endEditing() {
+    setEditing(false)
+    if (renaming) onRenameEnd?.()
+  }
 
   return (
     <div
@@ -50,16 +60,16 @@ export function GroupNode({ data, selected }: NodeProps) {
       />
 
       <div className="group-node__bar">
-        {editing ? (
+        {editorOpen ? (
           <input
             ref={inputRef}
             className="nodrag"
             value={label}
             aria-label={t('nodeVisual.group')}
             onChange={(event) => updateNodeLabel(nodeId, event.target.value)}
-            onBlur={() => setEditing(false)}
+            onBlur={endEditing}
             onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === 'Escape') setEditing(false)
+              if (event.key === 'Enter' || event.key === 'Escape') endEditing()
             }}
           />
         ) : (
