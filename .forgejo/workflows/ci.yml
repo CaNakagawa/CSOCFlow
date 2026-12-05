@@ -1,0 +1,34 @@
+# CI gate on Forgejo, run by the self-hosted runner on Hermes (label
+# `hermes-host`, host mode: no Docker, jobs run as the unprivileged
+# `ci-runner` user). When this folder exists Forgejo ignores
+# .github/workflows, so the GitHub-only workflows (deploys with GitHub/AWS
+# credentials) keep running only on the GitHub mirror.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: hermes-host
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+      - name: Toolchain (runner Node 24, as the GitHub workflow)
+        run: node -v && npm -v
+      - run: npm ci --no-audit --no-fund
+      - name: Validate knowledge base JSON
+        run: npm run validate:knowledge
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
