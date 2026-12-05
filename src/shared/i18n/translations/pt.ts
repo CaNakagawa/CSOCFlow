@@ -393,7 +393,7 @@ export const pt: Record<TranslationKey, string> = {
   'canvas.menucollapseSubtechniques': 'Retrair subtécnicas',
   'canvas.textPlaceholder': 'Digite aqui...',
   'canvas.labelPlaceholder': 'Nomeie este elemento',
-  'canvas.textEditHint': 'Clique duas vezes para editar',
+  'canvas.textEditHint': 'Clique duas vezes para editar (F2)',
   'canvas.selectAllHint': 'Selecionar tudo (Ctrl+A)',
   'canvas.group': 'Agrupar',
   'canvas.ungroup': 'Desagrupar',

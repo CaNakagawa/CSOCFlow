@@ -4,6 +4,19 @@
  * theme. These bind that chrome to the app's own tokens, so it follows whichever
  * colour scheme is in use.
  */
+
+/*
+ * React Flow removes the browser's own focus ring from cards, which left a
+ * keyboard user tabbing through the canvas with no idea which card had focus.
+ * F2 renames the focused card, so the ring has to be visible.
+ */
+.react-flow__node.selectable:focus-visible,
+.react-flow__node:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
 .react-flow__controls {
   border: 1px solid var(--panel-border);
   border-radius: 8px;

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -47,6 +48,7 @@ import type { ThemePreference } from '../../../shared/theme/theme'
 import type { DetectionAnalytic, KnowledgeBase } from '../../../shared/types/knowledge'
 import { scoreVisibility } from '../utils/scoreView'
 import { measuredNodeSizes } from '../utils/nodeMeasures'
+import { nodeAccessibleName, renameTargetId } from '../utils/nodeA11y'
 import './Canvas.css'
 
 const nodeTypes = {
@@ -227,6 +229,9 @@ function CanvasSurface({
   const [drawing, setDrawing] = useState(false)
   const [pen, setPen] = useState<PenSettings>(getStoredPen)
   const [feedback, setFeedback] = useState<string | null>(null)
+  // Which card was asked, from the keyboard, to open its name for editing.
+  const [renamingNodeId, setRenamingNodeId] = useState<string | null>(null)
+  const finishRename = useCallback(() => setRenamingNodeId(null), [])
   // Where the right button went down, to tell a pan from a plain right-click.
   const rightPressAt = useRef<{
     x: number
@@ -331,6 +336,20 @@ function CanvasSurface({
     return () => window.clearTimeout(timer)
   }, [feedback])
 
+  /*
+   * React Flow makes every card keyboard-focusable and renames it on
+   * double-click, which a keyboard cannot do. F2 over the focused card opens
+   * the same inline editor; the card reports back when the edit is over, so
+   * the shortcut can be used again.
+   */
+  const onCanvasKeyDown = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'F2') return
+    const nodeId = renameTargetId(event.target)
+    if (!nodeId) return
+    event.preventDefault()
+    setRenamingNodeId(nodeId)
+  }, [])
+
   const handleExpandSubtechniques = useCallback(
     (nodeId: string) => {
       if (!knowledgeBase) return
@@ -364,6 +383,9 @@ function CanvasSurface({
         selected: selectedIds.has(n.id),
         measured: nodeSizes[n.id],
         parentId: n.parentId,
+        // One clean sentence for a screen reader instead of three lines of glyphs.
+        ariaLabel: nodeAccessibleName(n, t),
+        domAttributes: { 'aria-keyshortcuts': 'F2' },
         // A card the score range takes off the canvas takes its connections with it.
         hidden: visibility.hidden.has(n.id),
         style: focus && !focus.has(n.id) ? { opacity: 0.25 } : undefined,
@@ -378,6 +400,8 @@ function CanvasSurface({
           // A parent kept only so its subtechnique stays linked is drawn like the scaffolding.
           scaffold: n.scaffold || visibility.ghosts.has(n.id),
           nodeId: n.id,
+          renaming: n.id === renamingNodeId,
+          onRenameEnd: finishRename,
           analytics: analyticsByDefinition.get(n.definitionId) ?? [],
           analyticsExpanded: n.analyticsExpanded ?? false,
           analyticStatuses: n.analyticStatuses ?? {},
@@ -425,6 +449,9 @@ function CanvasSurface({
       definitionsOnCanvas,
       handleExpandSubtechniques,
       collapseSubtechniques,
+      renamingNodeId,
+      finishRename,
+      t,
     ],
   )
 
@@ -502,6 +529,7 @@ function CanvasSurface({
         }
         if (change.type === 'remove') {
           removeNode(change.id)
+          setRenamingNodeId((current) => (current === change.id ? null : current))
           setNodeSizes(({ [change.id]: _removed, ...rest }) => rest)
           measuredNodeSizes.delete(change.id)
         }
@@ -716,6 +744,7 @@ function CanvasSurface({
       role="application"
       aria-label={t('canvas.label')}
       ref={areaRef}
+      onKeyDown={onCanvasKeyDown}
       onDragOver={(event) => {
         if (!event.dataTransfer.types.includes(LIBRARY_ITEM_MIME)) return
         // Without this the browser refuses the drop.

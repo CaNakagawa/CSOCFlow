@@ -33,6 +33,10 @@ export interface GenericNodeData extends Record<string, unknown> {
   presentSubtechniques: number
   onExpandSubtechniques?: (nodeId: string) => void
   onCollapseSubtechniques?: (nodeId: string) => void
+  /** The canvas asked, from the keyboard, to rename this element. */
+  renaming?: boolean
+  /** Tells the canvas the rename is over, so F2 can open it again later. */
+  onRenameEnd?: () => void
   /** Set once the analyst has resized this element; zero means fit the content. */
   width: number
   height: number
@@ -74,6 +78,8 @@ export function GenericNode({ data, selected }: NodeProps) {
     presentSubtechniques,
     onExpandSubtechniques,
     onCollapseSubtechniques,
+    renaming,
+    onRenameEnd,
     width,
     height,
     color,
@@ -95,11 +101,19 @@ export function GenericNode({ data, selected }: NodeProps) {
   const stateLabel = t(nodeStateKey(state))
   // A node added blank from the canvas menu starts out waiting for its name.
   const [editingLabel, setEditingLabel] = useState(label.length === 0)
+  // F2 asks the canvas to rename this card; that request opens the editor without
+  // a second piece of state to keep in sync.
+  const editorOpen = editingLabel || Boolean(renaming)
   const labelInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (editingLabel) labelInputRef.current?.focus()
-  }, [editingLabel])
+    if (editorOpen) labelInputRef.current?.focus()
+  }, [editorOpen])
+
+  function endEditing() {
+    setEditingLabel(false)
+    if (renaming) onRenameEnd?.()
+  }
 
   // Double-clicking a connection point reaches for whatever is nearest on that
   // side, so a chain can be wired without dragging each link.
@@ -178,7 +192,7 @@ export function GenericNode({ data, selected }: NodeProps) {
           </span>
         )}
       </div>
-      {editingLabel ? (
+      {editorOpen ? (
         <input
           ref={labelInputRef}
           className="generic-node__label-input nodrag"
@@ -186,9 +200,9 @@ export function GenericNode({ data, selected }: NodeProps) {
           placeholder={t('canvas.labelPlaceholder')}
           aria-label={t('canvas.labelPlaceholder')}
           onChange={(event) => updateNodeLabel(nodeId, event.target.value)}
-          onBlur={() => setEditingLabel(false)}
+          onBlur={endEditing}
           onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === 'Escape') setEditingLabel(false)
+            if (event.key === 'Enter' || event.key === 'Escape') endEditing()
           }}
         />
       ) : (
