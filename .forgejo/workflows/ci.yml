@@ -19,7 +19,7 @@ jobs:
     runs-on: hermes-host
     timeout-minutes: 20
     env:
-      CI: "true"
+      CI: 'true'
     steps:
       - uses: https://data.forgejo.org/actions/checkout@v4
       - name: Toolchain (runner Node 24, as the GitHub workflow)
