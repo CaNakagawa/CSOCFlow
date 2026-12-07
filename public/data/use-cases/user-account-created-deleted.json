@@ -21,7 +21,17 @@
         "pt": "Determine quem criou ou excluiu a conta, em qual horário e quais permissões foram atribuídas. Verifique se a ação está associada a um processo de gestão de identidade conhecido (onboarding/offboarding, mudança aprovada).",
         "de": "Ermitteln Sie, wer das Konto erstellt oder gelöscht hat, zu welcher Zeit und welche Berechtigungen zugewiesen wurden. Prüfen Sie, ob die Aktion mit einem bekannten Identitätsmanagementprozess verknüpft ist (Onboarding/Offboarding, genehmigte Änderung)."
       },
-      "detectionStrategies": []
+      "detectionStrategies": [
+        {
+          "id": "DET0096",
+          "name": {
+            "en": "Account Manipulation Behavior Chain Detection",
+            "pt": "Detecção de cadeia de comportamento de manipulação de conta",
+            "de": "Erkennung von Verhaltensketten zur Kontomanipulation"
+          },
+          "url": "https://attack.mitre.org/detectionstrategies/DET0096/"
+        }
+      ]
     },
     {
       "order": 2,

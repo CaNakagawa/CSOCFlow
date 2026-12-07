@@ -21,7 +21,17 @@
         "pt": "Confirme o volume, a janela de tempo e a origem das tentativas de autenticação malsucedidas. Verifique se houve uma autenticação bem-sucedida após as falhas.",
         "de": "Bestätigen Sie Volumen, Zeitfenster und Herkunft der fehlgeschlagenen Authentifizierungsversuche. Prüfen Sie, ob nach den Fehlversuchen eine erfolgreiche Authentifizierung stattfand."
       },
-      "detectionStrategies": []
+      "detectionStrategies": [
+        {
+          "id": "DET0463",
+          "name": {
+            "en": "Brute Force Authentication Failures with Multi-Platform Log Correlation",
+            "pt": "Falhas de autenticação por força bruta com correlação de logs multiplataforma",
+            "de": "Brute-Force-Authentifizierungsfehler mit plattformübergreifender Log-Korrelation"
+          },
+          "url": "https://attack.mitre.org/detectionstrategies/DET0463/"
+        }
+      ]
     },
     {
       "order": 2,
@@ -31,7 +41,17 @@
         "pt": "Se poucas contas foram alvo com muitas tentativas cada, avalie se as senhas testadas correspondem a listas conhecidas ou vazadas (password guessing), em vez de um ataque de força bruta genérico.",
         "de": "Wenn wenige Konten mit jeweils vielen Versuchen angegriffen wurden, prüfen Sie, ob die getesteten Passwörter bekannten oder geleakten Listen entsprechen (Password Guessing) statt einem generischen Brute-Force-Angriff."
       },
-      "detectionStrategies": []
+      "detectionStrategies": [
+        {
+          "id": "DET0551",
+          "name": {
+            "en": "Password Guessing via Multi-Source Authentication Failure Correlation",
+            "pt": "Adivinhação de senha por correlação de falhas de autenticação em múltiplas fontes",
+            "de": "Passwortraten durch Korrelation von Authentifizierungsfehlern aus mehreren Quellen"
+          },
+          "url": "https://attack.mitre.org/detectionstrategies/DET0551/"
+        }
+      ]
     }
   ],
   "dataSources": {
