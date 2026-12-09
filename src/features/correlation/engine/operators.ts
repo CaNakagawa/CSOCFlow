@@ -39,6 +39,10 @@ function evaluateGraphOperator(
   }
 }
 
+function isObserved(value: unknown): boolean {
+  return value !== undefined && value !== null
+}
+
 export function evaluateCondition(
   condition: HypothesisCondition,
   ctx: EngineContext,
@@ -50,11 +54,22 @@ export function evaluateCondition(
   const actualValue = resolveFact(condition.fact, ctx)
   const expected = condition.value
 
+  // A condition only counts when it could actually be checked: the weight is
+  // awarded for evidence that is present, and the rest is reported back as a
+  // missing condition for the analyst to verify. Negative operators get the
+  // same rule, otherwise a fact nobody observed would satisfy
+  // "not_equals"/"not_contains"/"not_in" and inflate the score with absence.
   switch (condition.operator) {
     case 'equals':
-      return { satisfied: actualValue === expected, actualValue }
+      return {
+        satisfied: isObserved(actualValue) && expected !== undefined && actualValue === expected,
+        actualValue,
+      }
     case 'not_equals':
-      return { satisfied: actualValue !== expected, actualValue }
+      return {
+        satisfied: isObserved(actualValue) && expected !== undefined && actualValue !== expected,
+        actualValue,
+      }
     case 'contains':
       return {
         satisfied:
@@ -65,18 +80,23 @@ export function evaluateCondition(
       }
     case 'not_contains':
       return {
-        satisfied: !(
+        satisfied:
+          isObserved(actualValue) &&
           typeof actualValue === 'string' &&
           typeof expected === 'string' &&
-          actualValue.includes(expected)
-        ),
+          !actualValue.includes(expected),
         actualValue,
       }
     case 'in':
-      return { satisfied: Array.isArray(expected) && expected.includes(actualValue), actualValue }
+      return {
+        satisfied:
+          isObserved(actualValue) && Array.isArray(expected) && expected.includes(actualValue),
+        actualValue,
+      }
     case 'not_in':
       return {
-        satisfied: !(Array.isArray(expected) && expected.includes(actualValue)),
+        satisfied:
+          isObserved(actualValue) && Array.isArray(expected) && !expected.includes(actualValue),
         actualValue,
       }
     case 'exists':
