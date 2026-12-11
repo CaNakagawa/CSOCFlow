@@ -1309,6 +1309,29 @@ describe('investigationStore', () => {
     expect(doc.canvas.nodes).toHaveLength(1)
     expect(doc.schemaVersion).toBe('1.0.0')
   })
+
+  it('keeps one answer per recommended check', () => {
+    const { recordCheckAnswer } = useInvestigationStore.getState()
+
+    recordCheckAnswer('check.a', 'yes')
+    recordCheckAnswer('check.b', 'malicious')
+    recordCheckAnswer('check.a', 'no')
+
+    const answers = useInvestigationStore.getState().checkAnswers
+    expect(answers).toHaveLength(2)
+    expect(answers.find((a) => a.checkId === 'check.a')?.value).toBe('no')
+    expect(answers.find((a) => a.checkId === 'check.b')?.value).toBe('malicious')
+  })
+
+  it('takes back a recorded answer without touching the others', () => {
+    const { recordCheckAnswer, clearCheckAnswer } = useInvestigationStore.getState()
+
+    recordCheckAnswer('check.a', 'yes')
+    recordCheckAnswer('check.b', 'unknown')
+    clearCheckAnswer('check.a')
+
+    expect(useInvestigationStore.getState().checkAnswers.map((a) => a.checkId)).toEqual(['check.b'])
+  })
 })
 
 describe('combineEdges', () => {

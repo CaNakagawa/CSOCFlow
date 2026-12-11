@@ -151,6 +151,7 @@ export const en = {
   'hypotheses.missing': 'Missing evidence',
   'hypotheses.contradicted': 'Contradicting evidence',
   'hypotheses.whatToCheck': 'What to check now?',
+  'hypotheses.clearAnswer': 'Clear this answer',
   'confidence.low': 'Low compatibility',
   'confidence.possible': 'Possible',
   'confidence.probable': 'Probable',
