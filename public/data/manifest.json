@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "attackVersion": "20.0",
+  "attackVersion": "20.1",
   "tactics": "mitre/tactics.json",
   "techniques": [
     "mitre/techniques/T1110.json",
