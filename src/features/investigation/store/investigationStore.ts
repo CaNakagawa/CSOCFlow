@@ -254,6 +254,7 @@ interface InvestigationState {
   removeEdge: (edgeId: string) => void
   setViewport: (viewport: Viewport) => void
   recordCheckAnswer: (checkId: string, value: string) => void
+  clearCheckAnswer: (checkId: string) => void
   setMeta: (partial: Partial<InvestigationMeta>) => void
   setAnalystNotes: (notes: string) => void
   setInferredEdges: (edges: InvestigationEdge[]) => void
@@ -1411,6 +1412,13 @@ export const useInvestigationStore = create<InvestigationState>((set, get) => {
           ...state.checkAnswers.filter((a) => a.checkId !== checkId),
           { checkId, value, answeredAt: new Date().toISOString() },
         ],
+      }))
+    },
+
+    /* An answer is the analyst's own judgement; taking it back is part of that. */
+    clearCheckAnswer: (checkId) => {
+      set((state) => ({
+        checkAnswers: state.checkAnswers.filter((a) => a.checkId !== checkId),
       }))
     },
 

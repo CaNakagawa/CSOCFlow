@@ -152,6 +152,7 @@ export const pt: Record<TranslationKey, string> = {
   'hypotheses.missing': 'Evidências ausentes',
   'hypotheses.contradicted': 'Evidências contrárias',
   'hypotheses.whatToCheck': 'O que verificar agora?',
+  'hypotheses.clearAnswer': 'Limpar esta resposta',
   'confidence.low': 'Baixa compatibilidade',
   'confidence.possible': 'Possível',
   'confidence.probable': 'Provável',

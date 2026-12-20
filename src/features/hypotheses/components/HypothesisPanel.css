@@ -126,3 +126,10 @@
 .hypothesis-card__check-answers button:hover {
   background: #334155;
 }
+
+/* The answer the analyst gave: the same accent as other chosen toggles. */
+.hypothesis-card__check-answers button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}

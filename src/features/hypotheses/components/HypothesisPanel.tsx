@@ -25,6 +25,8 @@ function HypothesisCard({
 }) {
   const { t, locale } = useI18n()
   const recordCheckAnswer = useInvestigationStore((s) => s.recordCheckAnswer)
+  const clearCheckAnswer = useInvestigationStore((s) => s.clearCheckAnswer)
+  const checkAnswers = useInvestigationStore((s) => s.checkAnswers)
   const definition = knowledgeBase?.hypotheses.find((h) => h.id === result.hypothesisId)
 
   return (
@@ -96,15 +98,30 @@ function HypothesisCard({
               <p className="hypothesis-card__check-title">{localize(check.title, locale)}</p>
               <p className="hypothesis-card__check-reason">{localize(check.reason, locale)}</p>
               <div className="hypothesis-card__check-answers">
-                {check.answers.map((answer) => (
-                  <button
-                    key={answer.value}
-                    type="button"
-                    onClick={() => recordCheckAnswer(check.id, answer.value)}
-                  >
-                    {localize(answer.label, locale)}
-                  </button>
-                ))}
+                {check.answers.map((answer) => {
+                  /*
+                   * The engine scores the answer the analyst gave, so the card
+                   * has to show which one it was — and let them take it back
+                   * when the click was a mistake.
+                   */
+                  const answered =
+                    checkAnswers.find((entry) => entry.checkId === check.id)?.value === answer.value
+                  return (
+                    <button
+                      key={answer.value}
+                      type="button"
+                      aria-pressed={answered}
+                      title={answered ? t('hypotheses.clearAnswer') : undefined}
+                      onClick={() =>
+                        answered
+                          ? clearCheckAnswer(check.id)
+                          : recordCheckAnswer(check.id, answer.value)
+                      }
+                    >
+                      {localize(answer.label, locale)}
+                    </button>
+                  )
+                })}
               </div>
             </div>
           ))}
