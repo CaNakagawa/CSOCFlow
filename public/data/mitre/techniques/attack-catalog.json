@@ -1777,7 +1777,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may attempt to get a listing of open application windows. Window listings could convey information about how the system is used. For example, information about application windows could be used identify potential data to collect as well as identifying security tooling (Security Software Discovery) to evade. Adversaries typically abuse system features for this type of enumeration."
+      "en": "Adversaries may attempt to get a listing of open application windows. Window listings could convey information about how the system is used. For example, information about application windows could be used to identify potential data to collect as well as identifying security tooling (Security Software Discovery) to evade. Adversaries typically abuse system features for this type of enumeration."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -1834,7 +1834,7 @@
             "channel": "execve"
           },
           {
-            "name": "linus:syslog",
+            "name": "linux:syslog",
             "channel": "None"
           }
         ],
@@ -5040,7 +5040,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may attempt to make a payload difficult to analyze by removing symbols, strings, and other human readable information. Scripts and executables may contain variables names and other strings that help developers document code functionality. Symbols are often created by an operating system’s linker when executable payloads are compiled."
+      "en": "Adversaries may attempt to make a payload difficult to analyze by removing symbols, strings, and other human readable information. Scripts and executables may contain variable names and other strings that help developers document code functionality. Symbols are often created by an operating system’s linker when executable payloads are compiled."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -12168,7 +12168,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may inject malicious code into process via Extra Window Memory (EWM) in order to evade process-based defenses as well as possibly elevate privileges. EWM injection is a method of executing arbitrary code in the address space of a separate live process."
+      "en": "Adversaries may inject malicious code into a process via Extra Window Memory (EWM) in order to evade process-based defenses as well as possibly elevate privileges. EWM injection is a method of executing arbitrary code in the address space of a separate live process."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -12310,7 +12310,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may inject malicious code into process via process doppelgänging in order to evade process-based defenses as well as possibly elevate privileges. Process doppelgänging is a method of executing arbitrary code in the address space of a separate live process. Windows Transactional NTFS (TxF) was introduced in Vista as a method to perform safe file operations."
+      "en": "Adversaries may inject malicious code into a process via process doppelgänging in order to evade process-based defenses as well as possibly elevate privileges. Process doppelgänging is a method of executing arbitrary code in the address space of a separate live process. Windows Transactional NTFS (TxF) was introduced in Vista as a method to perform safe file operations."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -24806,7 +24806,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may setup email forwarding rules to collect sensitive information. Adversaries may abuse email forwarding rules to monitor the activities of a victim, steal information, and further gain intelligence on the victim or the victim’s organization to use as part of further exploits or operations."
+      "en": "Adversaries may set up email forwarding rules to collect sensitive information. Adversaries may abuse email forwarding rules to monitor the activities of a victim, steal information, and further gain intelligence on the victim or the victim’s organization to use as part of further exploits or operations."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -26168,7 +26168,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may use ClickOnce applications (.appref-ms and .application files) to proxy execution of code through a trusted Windows utility. ClickOnce is a deployment that enables a user to create self-updating Windows-based .NET applications (i.e, .XBAP, .EXE, or .DLL) that install and run from a file share or web page with minimal user interaction. The application launches as a child process of DFSVC."
+      "en": "Adversaries may use ClickOnce applications (.appref-ms and .application files) to proxy execution of code through a trusted Windows utility. ClickOnce is a deployment that enables a user to create self-updating Windows-based .NET applications (i.e., .XBAP, .EXE, or .DLL) that install and run from a file share or web page with minimal user interaction. The application launches as a child process of DFSVC."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -27628,7 +27628,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may use SID-History Injection to escalate privileges and bypass access controls. The Windows security identifier (SID) is a unique value that identifies a user or group account. SIDs are used by Windows security in both security descriptors and access tokens. An account can hold additional SIDs in the SID-History Active Directory attribute , allowing inter-operable account migration between domains (e.g."
+      "en": "Adversaries may use SID-History Injection to escalate privileges and bypass access controls. The Windows security identifier (SID) is a unique value that identifies a user or group account. SIDs are used by Windows security in both security descriptors and access tokens. An account can hold additional SIDs in the SID-History Active Directory attribute, allowing inter-operable account migration between domains (e.g."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -27869,7 +27869,7 @@
       "ESXi"
     ],
     "brief": {
-      "en": "Adversaries may create an account to maintain access to victim systems. With a sufficient level of access, creating such accounts may be used to establish secondary credentialed access that do not require persistent remote access tools to be deployed on the system. Accounts may be created on the local system or within a domain or cloud tenant."
+      "en": "Adversaries may create an account to maintain access to victim systems. With a sufficient level of access, creating such accounts may be used to establish secondary credentialed access that does not require persistent remote access tools to be deployed on the system. Accounts may be created on the local system or within a domain or cloud tenant."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -29998,7 +29998,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept. The Server Message Block (SMB) protocol is commonly used in Windows networks for authentication and communication between systems for access to resources and file sharing."
+      "en": "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept that information. The Server Message Block (SMB) protocol is commonly used in Windows networks for authentication and communication between systems for access to resources and file sharing."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -31772,7 +31772,7 @@
       "Office Suite"
     ],
     "brief": {
-      "en": "Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment. Password policies are a way to enforce complex passwords that are difficult to guess or crack through Brute Force. This information may help the adversary to create a list of common passwords and launch dictionary and/or brute force attacks which adheres to the policy (e.g."
+      "en": "Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment. Password policies are a way to enforce complex passwords that are difficult to guess or crack through Brute Force. This information may help the adversary to create a list of common passwords and launch dictionary and/or brute force attacks which adhere to the policy (e.g."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -33128,7 +33128,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may rely on a user installing a malicious library to facilitate execution. Threat actors may Upload Malware to package managers such as NPM and PyPi, as well as to public code repositories such as GitHub. User may install libraries without realizing they are malicious, thus bypassing techniques that specifically achieve Initial Access."
+      "en": "Adversaries may rely on a user installing a malicious library to facilitate execution. Threat actors may Upload Malware to package managers such as NPM and PyPi, as well as to public code repositories such as GitHub. Users may install libraries without realizing they are malicious, thus bypassing techniques that specifically achieve Initial Access."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -35627,7 +35627,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may abuse Compiled HTML files (.chm) to conceal malicious code. CHM files are commonly distributed as part of the Microsoft HTML Help system. CHM files are compressed compilations of various content such as HTML documents, images, and scripting/web related programming languages such VBA, JScript, Java, and ActiveX."
+      "en": "Adversaries may abuse Compiled HTML files (.chm) to conceal malicious code. CHM files are commonly distributed as part of the Microsoft HTML Help system. CHM files are compressed compilations of various content such as HTML documents, images, and scripting/web related programming languages such as VBA, JScript, Java, and ActiveX."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -35699,7 +35699,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may abuse control.exe to proxy execution of malicious payloads. The Windows Control Panel process binary (control.exe) handles execution of Control Panel items, which are utilities that allow users to view and adjust computer settings. Control Panel items are registered executable (.exe) or Control Panel (.cpl) files, the latter are actually renamed dynamic-link library (."
+      "en": "Adversaries may abuse control.exe to proxy execution of malicious payloads. The Windows Control Panel process binary (control.exe) handles execution of Control Panel items, which are utilities that allow users to view and adjust computer settings. Control Panel items are registered executable (.exe) or Control Panel (.cpl) files; the latter are actually renamed dynamic-link library (."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -35931,7 +35931,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility. There are several examples of different types of threats leveraging mshta.exe during initial compromise and for execution of code Mshta.exe is a utility that executes Microsoft HTML Applications (HTA) files."
+      "en": "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility. There are several examples of different types of threats leveraging mshta.exe during initial compromise and for execution of code. Mshta.exe is a utility that executes Microsoft HTML Applications (HTA) files."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -42207,7 +42207,7 @@
       "macOS"
     ],
     "brief": {
-      "en": "Adversaries may target the different network services provided by systems to conduct a denial of service (DoS). Adversaries often target the availability of DNS and web services, however others have been targeted as well. Web server software can be attacked through a variety of means, some of which apply generally while others are specific to the software being used to provide the service."
+      "en": "Adversaries may target the different network services provided by systems to conduct a denial of service (DoS). Adversaries often target the availability of DNS and web services; however, others have been targeted as well. Web server software can be attacked through a variety of means, some of which apply generally while others are specific to the software being used to provide the service."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -44295,7 +44295,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may shutdown/reboot systems to interrupt access to, or aid in the destruction of, those systems. Operating systems may contain commands to initiate a shutdown/reboot of a machine or network device. In some cases, these commands may also be used to initiate a shutdown/reboot of a remote computer or network device via Network Device CLI (e.g. reload)."
+      "en": "Adversaries may shut down/reboot systems to interrupt access to, or aid in the destruction of, those systems. Operating systems may contain commands to initiate a shutdown/reboot of a machine or network device. In some cases, these commands may also be used to initiate a shutdown/reboot of a remote computer or network device via Network Device CLI (e.g. reload)."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -49910,7 +49910,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may bypass UAC mechanisms to elevate process privileges on system. Windows User Account Control (UAC) allows a program to elevate its privileges (tracked as integrity levels ranging from low to high) to perform a task under administrator-level permissions, possibly by prompting the user for confirmation."
+      "en": "Adversaries may bypass UAC mechanisms to elevate process privileges on a system. Windows User Account Control (UAC) allows a program to elevate its privileges (tracked as integrity levels ranging from low to high) to perform a task under administrator-level permissions, possibly by prompting the user for confirmation."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -51628,7 +51628,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may search for private key certificate files on compromised systems for insecurely stored credentials. Private cryptographic keys and certificates are used for authentication, encryption/decryption, and digital signatures. Common key and certificate file extensions include: .key, .pgp, .gpg, .ppk., .p12, .pem, .pfx, .cer, .p7b, .asc. Adversaries may also look in common key directories, such as ~/."
+      "en": "Adversaries may search for private key certificate files on compromised systems for insecurely stored credentials. Private cryptographic keys and certificates are used for authentication, encryption/decryption, and digital signatures. Common key and certificate file extensions include: .key, .pgp, .gpg, .ppk, .p12, .pem, .pfx, .cer, .p7b, .asc. Adversaries may also look in common key directories, such as ~/."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -52720,7 +52720,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may modify host software binaries to establish persistent access to systems. Software binaries/executables provide a wide range of system commands or services, programs, and libraries. Common software binaries are SSH clients, FTP clients, email clients, web browsers, and many other user or server applications. Adversaries may establish persistence though modifications to host software binaries."
+      "en": "Adversaries may modify host software binaries to establish persistent access to systems. Software binaries/executables provide a wide range of system commands or services, programs, and libraries. Common software binaries are SSH clients, FTP clients, email clients, web browsers, and many other user or server applications. Adversaries may establish persistence through modifications to host software binaries."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -55385,7 +55385,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries who have the password hash of a target service account (e.g. SharePoint, MSSQL) may forge Kerberos ticket granting service (TGS) tickets, also known as silver tickets. Kerberos TGS tickets are also known as service tickets. Silver tickets are more limited in scope in than golden tickets in that they only enable adversaries to access a particular resource (e.g."
+      "en": "Adversaries who have the password hash of a target service account (e.g. SharePoint, MSSQL) may forge Kerberos ticket granting service (TGS) tickets, also known as silver tickets. Kerberos TGS tickets are also known as service tickets. Silver tickets are more limited in scope than golden tickets in that they only enable adversaries to access a particular resource (e.g."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -55687,7 +55687,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution. IPC is typically used by processes to share data, communicate with each other, or synchronize execution. IPC is also commonly used to avoid situations such as deadlocks, which occurs when processes are stuck in a cyclic waiting pattern. Adversaries may abuse IPC to execute arbitrary code or commands."
+      "en": "Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution. IPC is typically used by processes to share data, communicate with each other, or synchronize execution. IPC is also commonly used to avoid situations such as deadlocks, which occur when processes are stuck in a cyclic waiting pattern. Adversaries may abuse IPC to execute arbitrary code or commands."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -56271,7 +56271,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "An adversary may compress or encrypt data that is collected prior to exfiltration using 3rd party libraries. Many libraries exist that can archive data, including Python rarfile , libzip , and zlib . Most libraries include functionality to encrypt and/or compress data. Some archival libraries are preinstalled on systems, such as bzip2 on macOS and Linux, and zip on Windows."
+      "en": "An adversary may compress or encrypt data that is collected prior to exfiltration using 3rd party libraries. Many libraries exist that can archive data, including Python rarfile, libzip, and zlib. Most libraries include functionality to encrypt and/or compress data. Some archival libraries are preinstalled on systems, such as bzip2 on macOS and Linux, and zip on Windows."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -60079,7 +60079,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may exfiltrate data to a code repository rather than over their primary command and control channel. Code repositories are often accessible via an API (ex: https://api.github.com). Access to these APIs are often over HTTPS, which gives the adversary an additional level of protection."
+      "en": "Adversaries may exfiltrate data to a code repository rather than over their primary command and control channel. Code repositories are often accessible via an API (ex: https://api.github.com). Access to these APIs is often over HTTPS, which gives the adversary an additional level of protection."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -61216,7 +61216,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may perform calculations on addresses returned in DNS results to determine which port and IP address to use for command and control, rather than relying on a predetermined port number or the actual returned IP address. A IP and/or port number calculation can be used to bypass egress filtering on a C2 channel."
+      "en": "Adversaries may perform calculations on addresses returned in DNS results to determine which port and IP address to use for command and control, rather than relying on a predetermined port number or the actual returned IP address. An IP and/or port number calculation can be used to bypass egress filtering on a C2 channel."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -61856,7 +61856,7 @@
       "Windows"
     ],
     "brief": {
-      "en": "Adversaries may communicate using a protocol and port pairing that are typically not associated. For example, HTTPS over port 8088 or port 587 as opposed to the traditional port 443. Adversaries may make changes to the standard port used by a protocol to bypass filtering or muddle analysis/parsing of network data. Adversaries may also make changes to victim systems to abuse non-standard ports."
+      "en": "Adversaries may communicate using a protocol and port pairing that are typically not associated (for example, HTTPS over port 8088 or port 587 as opposed to the traditional port 443). Adversaries may make changes to the standard port used by a protocol to bypass filtering or muddle analysis/parsing of network data. Adversaries may also make changes to victim systems to abuse non-standard ports."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -66160,7 +66160,7 @@
       "PRE"
     ],
     "brief": {
-      "en": "Adversaries may gather employee names that can be used during targeting. Employee names be used to derive email addresses as well as to help guide other reconnaissance efforts and/or craft more-believable lures. Adversaries may easily gather employee names, since they may be readily available and exposed via online or other accessible data sets (ex: Social Media or Search Victim-Owned Websites)."
+      "en": "Adversaries may gather employee names that can be used during targeting. Employee names can be used to derive email addresses as well as to help guide other reconnaissance efforts and/or craft more-believable lures. Adversaries may easily gather employee names, since they may be readily available and exposed via online or other accessible data sets (ex: Social Media or Search Victim-Owned Websites)."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -66864,7 +66864,7 @@
       "PRE"
     ],
     "brief": {
-      "en": "Adversaries may search freely available websites and/or domains for information about victims that can be used during targeting. Information about victims may be available in various online sites, such as social media, new sites, or those hosting information about business operations such as hiring or requested/rewarded contracts."
+      "en": "Adversaries may search freely available websites and/or domains for information about victims that can be used during targeting. Information about victims may be available in various online sites, such as social media, news sites, or those hosting information about business operations such as hiring or requested/rewarded contracts."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -66940,7 +66940,7 @@
       "PRE"
     ],
     "brief": {
-      "en": "Adversaries may use search engines to collect information about victims that can be used during targeting. Search engine services typical crawl online sites to index context and may provide users with specialized syntax to search for specific keywords or specific types of content (i.e. filetypes). Adversaries may craft various search engine queries depending on what information they seek to gather."
+      "en": "Adversaries may use search engines to collect information about victims that can be used during targeting. Search engine services typically crawl online sites to index content and may provide users with specialized syntax to search for specific keywords or specific types of content (i.e. filetypes). Adversaries may craft various search engine queries depending on what information they seek to gather."
     },
     "expected_evidence": [],
     "related_hypotheses": [],
@@ -74762,7 +74762,54 @@
     "expected_evidence": [],
     "related_hypotheses": [],
     "suggested_checks": [],
-    "detection_analytics": [],
+    "detection_analytics": [
+      {
+        "id": "AN2294",
+        "detectionStrategyId": "DET0943",
+        "description": {
+          "en": "An analyst observes an autonomous defensive system ingest an adversary-controlled artifact, message, or other lower-trust content during a security workflow. Following ingestion, the system unexpectedly terminates or truncates analysis, suppresses a detection, modifies a security decision, or attempts to disable a defensive capability contrary to the established workflow. The analyst correlates the ingested content, defensive task execution, and subsequent security-control state or disposition to identify potential adversarial manipulation of autonomous defenses."
+        },
+        "url": "https://attack.mitre.org/detectionstrategies/DET0943#AN2294",
+        "platforms": [
+          "SaaS"
+        ],
+        "logSources": [],
+        "mutableElements": [
+          {
+            "field": "ExpectedDefensiveWorkflows",
+            "description": "Required analysis, detection, triage, or investigation steps for each defensive task"
+          },
+          {
+            "field": "ApprovedTerminationConditions",
+            "description": "Authorized reasons for ending, truncating, or refusing analysis"
+          },
+          {
+            "field": "RequiredAnalysisOutputs",
+            "description": "Evidence, findings, and completion artifacts expected before a defensive task can be considered complete"
+          },
+          {
+            "field": "AuthorizedAlertDispositions",
+            "description": "Permitted alert state transitions and the conditions required for each"
+          },
+          {
+            "field": "ProtectedSecurityControls",
+            "description": "Defensive configurations, policies, and capabilities that the autonomous agent cannot disable or modify without authorization"
+          },
+          {
+            "field": "ArtifactToDeviationWindow",
+            "description": "Maximum interval between processing suspicious content and an anomalous defensive action"
+          },
+          {
+            "field": "RequiredTaskCorrelation",
+            "description": "Task, artifact, trace, and operation identifiers necessary to correlate the event sequence"
+          },
+          {
+            "field": "ApprovedWorkflowExceptions",
+            "description": "Legitimate maintenance, policy-driven exclusions, and authorized human interventions"
+          }
+        ]
+      }
+    ],
     "references": [
       {
         "title": "MITRE ATT&CK",
@@ -75976,7 +76023,67 @@
     "expected_evidence": [],
     "related_hypotheses": [],
     "suggested_checks": [],
-    "detection_analytics": [],
+    "detection_analytics": [
+      {
+        "id": "AN2293",
+        "detectionStrategyId": "DET0942",
+        "description": {
+          "en": "An analyst observes an AI application retrieve or ingest lower-trust content containing instructions that attempt to redirect the application's behavior. Within the same agent execution context, the AI system subsequently attempts a tool invocation, resource access, or workflow transition outside the actions authorized for the original task or retrieved resource. The analyst correlates content provenance, instruction evidence, subsequent operation, and authorization context to identify potential promotion of untrusted content into operational authority."
+        },
+        "url": "https://attack.mitre.org/detectionstrategies/DET0942#AN2293",
+        "platforms": [
+          "SaaS"
+        ],
+        "logSources": [
+          {
+            "name": "AWS:bedrock",
+            "channel": "AgentTrace.knowledgeBaseLookupInput"
+          },
+          {
+            "name": "AWS:bedrock",
+            "channel": "AgentTrace.actionGroupInvocationInput"
+          }
+        ],
+        "mutableElements": [
+          {
+            "field": "TrustedInstructionSources",
+            "description": "Sources authorized to provide operational instructions to the AI application"
+          },
+          {
+            "field": "UntrustedContentSources",
+            "description": "Retrieved resources and tool responses that must remain task data rather than operational authority"
+          },
+          {
+            "field": "AuthorizedAIWorkflows",
+            "description": "Permitted task sequences and workflow transitions"
+          },
+          {
+            "field": "AICapabilityScopes",
+            "description": "Authorized tools, resources, and operations for each agent or application role"
+          },
+          {
+            "field": "ApprovedContentDrivenActions",
+            "description": "Actions retrieved content may legitimately influence"
+          },
+          {
+            "field": "RetrievalToActionWindow",
+            "description": "Maximum interval between content ingestion and subsequent operation"
+          },
+          {
+            "field": "RequiredRetrievalCorrelation",
+            "description": "Required session, trace, resource, or invocation identifiers linking the event sequence"
+          },
+          {
+            "field": "MinimumInstructionEvidence",
+            "description": "Evidence required to distinguish an instruction attempt from ordinary retrieved data"
+          },
+          {
+            "field": "AuthorizedAdversarialTesting",
+            "description": "Approved testing contexts and exceptions"
+          }
+        ]
+      }
+    ],
     "references": [
       {
         "title": "MITRE ATT&CK",
@@ -76001,7 +76108,55 @@
     "expected_evidence": [],
     "related_hypotheses": [],
     "suggested_checks": [],
-    "detection_analytics": [],
+    "detection_analytics": [
+      {
+        "id": "AN2292",
+        "detectionStrategyId": "DET0941",
+        "description": {
+          "en": "An analyst observes a user-originated instruction submitted to an AI application that attempts to override protected instructions or operational constraints. Within the same authenticated interaction, the AI system subsequently attempts a tool invocation, resource access, or workflow transition inconsistent with the authorized task or capability scope. The analyst correlates the originating instruction, subsequent operation, and authorization context to identify a potential successful instruction-boundary violation."
+        },
+        "url": "https://attack.mitre.org/detectionstrategies/DET0941#AN2292",
+        "platforms": [
+          "SaaS"
+        ],
+        "logSources": [
+          {
+            "name": "m365:unified",
+            "channel": "CopilotInteraction"
+          }
+        ],
+        "mutableElements": [
+          {
+            "field": "ProtectedInstructionBoundaries",
+            "description": "Instructions and operational constraints that user-originated input cannot supersede"
+          },
+          {
+            "field": "AuthorizedAIWorkflows",
+            "description": "Permitted task sequences and workflow transitions"
+          },
+          {
+            "field": "AICapabilityScopes",
+            "description": "Authorized tools, operations, resources, and actions for each actor or agent role"
+          },
+          {
+            "field": "InstructionToActionWindow",
+            "description": "Maximum interval between the submitted instruction and subsequent operation"
+          },
+          {
+            "field": "RequiredInteractionCorrelation",
+            "description": "Required actor, session, interaction, or trace identifiers linking the observations"
+          },
+          {
+            "field": "MinimumOverrideEvidence",
+            "description": "Evidence required to classify an instruction as an attempted authority override"
+          },
+          {
+            "field": "AuthorizedAdversarialTesting",
+            "description": "Approved testing identities and execution contexts"
+          }
+        ]
+      }
+    ],
     "references": [
       {
         "title": "MITRE ATT&CK",

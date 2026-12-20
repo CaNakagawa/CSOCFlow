@@ -132,7 +132,7 @@ Um detalhe deliberado: **a pontuação de uma camada não vira veredito**. Nela 
 confiança, prioridade — e ler isso como "confirmado malicioso" seria pôr palavras na boca do analista. As técnicas
 chegam como _desconhecido_ e o número é anotado nas observações, para você decidir.
 
-A camada declara a versão do ATT&CK que a base carrega (hoje a **v20**, de outubro de 2026; a v19, de abril de
+A camada declara a versão do ATT&CK que a base carrega (hoje a **v20.1**, de outubro de 2026; a v19, de abril de
 2026, foi a que renomeou Defense Evasion para Stealth e criou Defense Impairment). O `npm run import:mitre` grava
 essa versão no manifesto lendo o próprio bundle do MITRE, então ela acompanha os dados importados. Um Navigator
 antigo pode recusar uma camada de uma versão que ele não conhece.
@@ -274,7 +274,7 @@ Nenhuma mudança de código é necessária para ampliar a base de conhecimento.
 
 Melhor dizer o que ainda não existe do que deixar você descobrir sozinho:
 
-- **Cobertura da base**: das 697 técnicas do catálogo, 18 têm conteúdo didático curado e tradução completa; as
+- **Cobertura da base**: das 706 técnicas da biblioteca, 18 têm conteúdo didático curado e tradução completa; as
   demais trazem apenas os dados oficiais do MITRE, em inglês. Há 2 casos de uso, 1 hipótese e 2 verificações
   prontos.
 - **Não há geração de relatório em Markdown nem linha do tempo visual** — os dois estão no roadmap.
