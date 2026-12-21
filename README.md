@@ -280,7 +280,7 @@ Melhor dizer o que ainda não existe do que deixar você descobrir sozinho:
 - **Não há geração de relatório em Markdown nem linha do tempo visual** — os dois estão no roadmap.
 - **Não há colaboração em tempo real.** Sem backend não dá: duas pessoas editando o mesmo canvas ao vivo exigiriam
   no mínimo um servidor de sinalização. Por ora, a troca é assíncrona, pelo JSON exportado.
-- **Não há testes end-to-end** ainda (a suíte unitária tem 203 testes em 22 arquivos).
+- **Não há testes end-to-end** ainda (a suíte unitária tem 404 testes em 39 arquivos).
 
 ## Roadmap
 
