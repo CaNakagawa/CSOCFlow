@@ -117,6 +117,21 @@ describe('investigationSchema', () => {
     expect(parsed.canvas.edges[0]).toMatchObject({ color: '#22c55e', lineStyle: 'dashed' })
   })
 
+  it('keeps the legacy drawings array when importing an older investigation', () => {
+    const document = validDocument()
+    ;(document.canvas as Record<string, unknown>).drawings = [
+      { id: 's1', points: [{ x: 1, y: 2 }], color: '#f59e0b', width: 3 },
+    ]
+
+    const parsed = investigationSchema.parse(document)
+
+    // loadInvestigation() turns these into drawing nodes; Zod drops what it does
+    // not know about, so a case saved before strokes were nodes loses its drawings.
+    expect(parsed.canvas.drawings).toEqual([
+      { id: 's1', points: [{ x: 1, y: 2 }], color: '#f59e0b', width: 3 },
+    ])
+  })
+
   it('accepts a well-formed investigation document', () => {
     const result = investigationSchema.safeParse(validDocument())
     expect(result.success).toBe(true)
