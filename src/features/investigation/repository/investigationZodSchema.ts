@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { isSafeImageSrc } from '../../../shared/utils/imageSrc'
 
 const nodeStateSchema = z.enum([
   'unknown',
@@ -38,7 +39,11 @@ const investigationNodeSchema = z.object({
       width: z.number(),
     })
     .optional(),
-  imageSrc: z.string().optional(),
+  // Only pasted data URLs: a remote imageSrc on import is stripped, never fetched.
+  imageSrc: z
+    .string()
+    .transform((value) => (isSafeImageSrc(value) ? value : undefined))
+    .optional(),
   layer: z.number().optional(),
   color: z.string().optional(),
   navigatorScore: z.number().optional(),
