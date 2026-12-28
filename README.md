@@ -132,7 +132,7 @@ Um detalhe deliberado: **a pontuação de uma camada não vira veredito**. Nela 
 confiança, prioridade — e ler isso como "confirmado malicioso" seria pôr palavras na boca do analista. As técnicas
 chegam como _desconhecido_ e o número é anotado nas observações, para você decidir.
 
-A camada declara a versão do ATT&CK que a base carrega (hoje a **v20.1**, de outubro de 2026; a v19, de abril de
+A camada declara a versão do ATT&CK que a base carrega (hoje a **v20.2**, de dezembro de 2026; a v19, de abril de
 2026, foi a que renomeou Defense Evasion para Stealth e criou Defense Impairment). O `npm run import:mitre` grava
 essa versão no manifesto lendo o próprio bundle do MITRE, então ela acompanha os dados importados. Um Navigator
 antigo pode recusar uma camada de uma versão que ele não conhece.
