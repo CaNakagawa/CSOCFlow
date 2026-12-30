@@ -6,50 +6,50 @@
     "de": "Benutzerkonto erstellt/gelöscht"
   },
   "description": {
-    "en": "A user account was created or deleted in the environment. This use case helps distinguish a legitimate identity management operation from an attempt to maintain persistent access through account manipulation.",
-    "pt": "Uma conta de usuário foi criada ou excluída no ambiente. Este caso de uso ajuda a diferenciar uma operação de gestão de identidade legítima de uma tentativa de manter acesso persistente através da manipulação de contas.",
-    "de": "Ein Benutzerkonto wurde in der Umgebung erstellt oder gelöscht. Dieser Anwendungsfall hilft, eine legitime Identitätsverwaltungsoperation von einem Versuch zu unterscheiden, durch Kontomanipulation dauerhaften Zugriff zu behalten."
+    "en": "A user account was created or deleted in the environment. This use case helps distinguish a legitimate identity management operation from an attempt to maintain persistent access through a created account or to disrupt access by deleting an account.",
+    "pt": "Uma conta de usuário foi criada ou excluída no ambiente. Este caso de uso ajuda a diferenciar uma operação de gestão de identidade legítima de uma tentativa de manter acesso persistente por meio de uma conta criada ou de interromper o acesso excluindo uma conta.",
+    "de": "Ein Benutzerkonto wurde in der Umgebung erstellt oder gelöscht. Dieser Anwendungsfall hilft, eine legitime Identitätsverwaltungsoperation von einem Versuch zu unterscheiden, durch ein erstelltes Konto dauerhaften Zugriff zu behalten oder durch das Löschen eines Kontos den Zugriff zu unterbrechen."
   },
-  "tactics": ["TA0003", "TA0004"],
-  "techniques": ["T1098", "T1078"],
+  "tactics": ["TA0003", "TA0040"],
+  "techniques": ["T1136", "T1531"],
   "investigationSteps": [
     {
       "order": 1,
-      "techniqueId": "T1098",
+      "techniqueId": "T1136",
       "instruction": {
-        "en": "Determine who created or deleted the account, at what time, and which permissions were assigned. Check whether the action is tied to a known identity management process (onboarding/offboarding, approved change).",
-        "pt": "Determine quem criou ou excluiu a conta, em qual horário e quais permissões foram atribuídas. Verifique se a ação está associada a um processo de gestão de identidade conhecido (onboarding/offboarding, mudança aprovada).",
-        "de": "Ermitteln Sie, wer das Konto erstellt oder gelöscht hat, zu welcher Zeit und welche Berechtigungen zugewiesen wurden. Prüfen Sie, ob die Aktion mit einem bekannten Identitätsmanagementprozess verknüpft ist (Onboarding/Offboarding, genehmigte Änderung)."
+        "en": "Determine who created the account, when, and which roles or permissions were assigned. Check whether the creation matches a known identity management process (for example onboarding or an approved change) and whether it was performed through the expected OS, IdP, or cloud tooling and process lineage.",
+        "pt": "Determine quem criou a conta, quando e quais funções ou permissões foram atribuídas. Verifique se a criação corresponde a um processo conhecido de gestão de identidade (por exemplo, onboarding ou uma mudança aprovada) e se foi realizada pelas ferramentas e linhagem de processos esperadas do sistema operacional, IdP ou nuvem.",
+        "de": "Ermitteln Sie, wer das Konto erstellt hat, wann und welche Rollen oder Berechtigungen zugewiesen wurden. Prüfen Sie, ob die Erstellung zu einem bekannten Identitätsmanagementprozess passt (z. B. Onboarding oder eine genehmigte Änderung) und ob sie über die erwarteten OS-, IdP- oder Cloud-Werkzeuge und Prozesslinien erfolgte."
       },
       "detectionStrategies": [
         {
-          "id": "DET0096",
+          "id": "DET0583",
           "name": {
-            "en": "Account Manipulation Behavior Chain Detection",
-            "pt": "Detecção de cadeia de comportamento de manipulação de conta",
-            "de": "Erkennung von Verhaltensketten zur Kontomanipulation"
+            "en": "Detection Strategy for T1136 - Create Account across platforms",
+            "pt": "Estratégia de detecção para T1136 - Criação de conta nas plataformas",
+            "de": "Erkennungsstrategie für T1136 – Kontoerstellung auf allen Plattformen"
           },
-          "url": "https://attack.mitre.org/detectionstrategies/DET0096/"
+          "url": "https://attack.mitre.org/detectionstrategies/DET0583/"
         }
       ]
     },
     {
       "order": 2,
-      "techniqueId": "T1078",
+      "techniqueId": "T1531",
       "instruction": {
-        "en": "Validate whether the account that performed the creation/deletion is itself legitimate or possibly compromised. Since Account Manipulation is often a later step in a compromised environment, it is necessary to confirm whether a valid account was abused to perform this action.",
-        "pt": "Valide se a conta que executou a criação/exclusão é ela própria legítima ou possivelmente comprometida. Como Account Manipulation costuma ser uma etapa posterior no ambiente comprometido, é preciso confirmar se houve abuso de uma conta válida para realizar essa ação.",
-        "de": "Prüfen Sie, ob das Konto, das die Erstellung/Löschung durchgeführt hat, selbst legitim oder möglicherweise kompromittiert ist. Da Kontomanipulation oft ein späterer Schritt in einer kompromittierten Umgebung ist, muss bestätigt werden, ob ein gültiges Konto für diese Aktion missbraucht wurde."
+        "en": "Determine whether the deletion or disabling of the account was authorized, and whether it correlates with anomalous process lineage (for example net.exe or PowerShell from an interactive session), a non-admin user, or activity outside an IT change window. Confirm whether legitimate users lost access and whether the deletion was preceded by other suspicious activity.",
+        "pt": "Determine se a exclusão ou desativação da conta foi autorizada e se correlaciona com linhagem de processos anômala (por exemplo, net.exe ou PowerShell a partir de uma sessão interativa), um usuário não administrador ou atividade fora de uma janela de mudança de TI. Confirme se usuários legítimos perderam acesso e se a exclusão foi precedida por outra atividade suspeita.",
+        "de": "Ermitteln Sie, ob die Löschung oder Deaktivierung des Kontos autorisiert war und ob sie mit einer anomalen Prozesslinie (z. B. net.exe oder PowerShell aus einer interaktiven Sitzung), einem Nicht-Admin-Benutzer oder Aktivität außerhalb eines IT-Änderungsfensters korreliert. Bestätigen Sie, ob legitime Benutzer den Zugriff verloren haben und ob der Löschung andere verdächtige Aktivitäten vorausgingen."
       },
       "detectionStrategies": [
         {
-          "id": "DET0560",
+          "id": "DET0120",
           "name": {
-            "en": "MITRE ATT&CK Detection Strategy to validate valid account abuse (Valid Accounts)",
-            "pt": "MITRE ATT&CK Detection Strategy para validar abuso de conta válida (Valid Accounts)",
-            "de": "MITRE ATT&CK Detection Strategy zur Validierung des Missbrauchs gültiger Konten (Valid Accounts)"
+            "en": "Account Access Removal via Multi-Platform Audit Correlation",
+            "pt": "Remoção de acesso a contas por correlação de auditoria multiplataforma",
+            "de": "Kontozugriffsentfernung durch plattformübergreifende Audit-Korrelation"
           },
-          "url": "https://attack.mitre.org/detectionstrategies/DET0560/"
+          "url": "https://attack.mitre.org/detectionstrategies/DET0120/"
         }
       ]
     }
