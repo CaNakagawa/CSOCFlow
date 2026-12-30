@@ -224,4 +224,32 @@ describe('CorrelationEngine (real SSH brute force knowledge base)', () => {
     expect(edge!.type).toBe('authenticated_from')
     expect(edge!.automatic).toBe(true)
   })
+
+  it('does not infer an edge between freshly added nodes whose fields are still blank', () => {
+    const engine = createCorrelationEngine()
+    // Same shape addNode() produces: string fields '' and string_array fields [].
+    const nodes: InvestigationNode[] = [
+      makeNode({
+        id: 'evt',
+        type: 'authentication_event',
+        fields: { protocol: '', result: '', source_ip: '', target_users: [] },
+      }),
+      makeNode({
+        id: 'ip',
+        type: 'ip_address',
+        fields: { value: '', reputation: '' },
+      }),
+      makeNode({ id: 'user', type: 'user', fields: { username: '' } }),
+    ]
+
+    const result = engine.evaluate({
+      nodes,
+      edges: [],
+      knowledgeBase,
+      checkAnswers: [],
+      locale: 'en',
+    })
+
+    expect(result.inferredEdges).toEqual([])
+  })
 })

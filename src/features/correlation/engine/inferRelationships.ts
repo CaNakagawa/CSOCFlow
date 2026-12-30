@@ -5,11 +5,21 @@ import { localize, type Locale } from '../../../shared/i18n/types'
 const AUTOMATIC_EDGE_CONFIDENCE = 90
 
 function normalize(value: unknown): string {
-  return String(value).toLowerCase()
+  return String(value).trim().toLowerCase()
+}
+
+/** Empty strings and empty arrays are what a freshly dropped node carries before the analyst fills it in. */
+function hasValue(value: unknown): boolean {
+  if (value === undefined || value === null) return false
+  if (Array.isArray(value)) return value.some((item) => hasValue(item))
+  return normalize(value) !== ''
 }
 
 function fieldsEqual(a: unknown, b: unknown): boolean {
-  if (a === undefined || a === null || b === undefined || b === null) return false
+  if (!hasValue(a) || !hasValue(b)) return false
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.some((item) => b.some((other) => normalize(item) === normalize(other)))
+  }
   if (Array.isArray(a)) return a.some((item) => normalize(item) === normalize(b))
   if (Array.isArray(b)) return b.some((item) => normalize(item) === normalize(a))
   return normalize(a) === normalize(b)
