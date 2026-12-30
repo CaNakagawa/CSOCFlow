@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { combineEdges, useInvestigationStore } from './investigationStore'
+import { investigationSchema } from '../repository/investigationZodSchema'
 import type { KnowledgeBase, UseCaseDefinition } from '../../../shared/types/knowledge'
+import type { Investigation } from '../../../shared/types/investigation'
 
 const L = (text: string) => ({ en: text, pt: text, de: text })
 const LL = (items: string[]) => ({ en: items, pt: items, de: items })
@@ -1308,6 +1310,32 @@ describe('investigationStore', () => {
     const doc = toDocument()
     expect(doc.canvas.nodes).toHaveLength(1)
     expect(doc.schemaVersion).toBe('1.0.0')
+  })
+
+  it('imports a case saved before strokes were nodes, turning its drawings into drawing nodes', () => {
+    const { addFreeNode, toDocument, loadInvestigation, newInvestigation } =
+      useInvestigationStore.getState()
+    newInvestigation()
+    addFreeNode({ nodeType: 'text', label: 'note', position: { x: 0, y: 0 } })
+    const legacy = toDocument()
+    legacy.canvas.drawings = [
+      {
+        id: 'old-stroke',
+        points: [
+          { x: 0, y: 0 },
+          { x: 10, y: 10 },
+        ],
+        color: '#f59e0b',
+        width: 3,
+      },
+    ]
+
+    const imported = investigationSchema.parse(JSON.parse(JSON.stringify(legacy))) as Investigation
+    loadInvestigation(imported)
+
+    const drawing = useInvestigationStore.getState().nodes.find((n) => n.id === 'old-stroke')
+    expect(drawing?.type).toBe('drawing')
+    expect(drawing?.stroke?.points).toHaveLength(2)
   })
 
   it('keeps one answer per recommended check', () => {

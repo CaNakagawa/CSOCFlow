@@ -69,6 +69,15 @@ const investigationEdgeSchema = z.object({
   lineStyle: z.enum(['solid', 'dashed']).optional(),
 })
 
+/* Older investigations stored strokes apart from the nodes; loadInvestigation()
+ * still turns them into drawing nodes, so they must survive import. */
+const drawingStrokeSchema = z.object({
+  id: z.string(),
+  points: z.array(z.object({ x: z.number(), y: z.number() })),
+  color: z.string(),
+  width: z.number(),
+})
+
 export const investigationSchema = z.object({
   schemaVersion: z.string(),
   applicationVersion: z.string(),
@@ -89,6 +98,7 @@ export const investigationSchema = z.object({
     viewport: z.object({ x: z.number(), y: z.number(), zoom: z.number() }),
     nodes: z.array(investigationNodeSchema),
     edges: z.array(investigationEdgeSchema),
+    drawings: z.array(drawingStrokeSchema).optional(),
     heatScale: z
       .object({ colors: z.array(z.string()), min: z.number(), max: z.number() })
       .optional(),
