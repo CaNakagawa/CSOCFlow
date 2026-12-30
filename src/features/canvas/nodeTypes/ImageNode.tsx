@@ -1,6 +1,7 @@
 import { NodeResizer, type NodeProps } from '@xyflow/react'
 import { useInvestigationStore } from '../../investigation/store/investigationStore'
 import { useI18n } from '../../../shared/i18n'
+import { isSafeImageSrc } from '../../../shared/utils/imageSrc'
 import './ImageNode.css'
 
 export interface ImageNodeData extends Record<string, unknown> {
@@ -34,7 +35,7 @@ export function ImageNode({ data, selected }: NodeProps) {
           resizeNode(nodeId, { width: params.width, height: params.height })
         }
       />
-      <img src={src} alt={t('nodeVisual.image')} draggable={false} />
+      {isSafeImageSrc(src) && <img src={src} alt={t('nodeVisual.image')} draggable={false} />}
     </div>
   )
 }
