@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1.0.0",
+  "applicationVersion": "0.1.0",
+  "investigation": {
+    "id": "qa-fixture-ssh-intrusion-20261231",
+    "title": "Unauthorized SSH Access on bastion-edge-02",
+    "caseId": "CASE-2026-0412",
+    "createdAt": "2026-12-31T08:00:00.000Z",
+    "updatedAt": "2026-12-31T09:00:00.000Z",
+    "analyst": "Alex Mercer (SOC Tier 2)",
+    "description": "Fictional QA investigation: high-volume SSH password guessing from 198.51.100.42 against bastion-edge-02 followed by a successful login as svc-backup and post-authentication shell enumeration. Account manipulation alert was reviewed and ruled out as false positive.",
+    "status": "open",
+    "conclusion": "confirmed"
+  },
+  "canvas": {
+    "viewport": { "x": 0, "y": 0, "zoom": 0.9 },
+    "nodes": [
+      {
+        "id": "qa-node-ip-ext",
+        "definitionId": "evidence.network.ip_address",
+        "type": "ip_address",
+        "label": "198.51.100.42",
+        "state": "confirmed_malicious",
+        "position": { "x": 60, "y": 60 },
+        "fields": {
+          "value": "198.51.100.42",
+          "reputation": "malicious",
+          "is_approved_scanner": false,
+          "country": "Fictional-TestNet"
+        },
+        "notes": "External source IP from RFC 5737 TEST-NET-2; flagged in threat intel feed.",
+        "step": 1,
+        "eventAt": "2026-12-31 02:10 UTC",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:10:00.000Z"
+      },
+      {
+        "id": "qa-node-failed-ssh",
+        "definitionId": "evidence.authentication.failed_ssh",
+        "type": "authentication_event",
+        "label": "Failed SSH Logins (142 attempts)",
+        "state": "confirmed_malicious",
+        "position": { "x": 340, "y": 60 },
+        "fields": {
+          "protocol": "ssh",
+          "result": "failed",
+          "failed_attempts": 142,
+          "source_ip": "198.51.100.42",
+          "target_users": ["root", "admin", "svc-backup"],
+          "timestamp": "2026-12-31T02:12:00.000Z"
+        },
+        "notes": "142 failed SSH auth events over 18 minutes targeting privileged accounts.",
+        "step": 1,
+        "eventAt": "2026-12-31 02:12 UTC",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:12:00.000Z"
+      },
+      {
+        "id": "qa-node-t1110-001",
+        "definitionId": "T1110.001",
+        "type": "mitre_subtechnique",
+        "label": "T1110.001 Password Guessing",
+        "state": "confirmed_malicious",
+        "position": { "x": 340, "y": 240 },
+        "fields": {},
+        "notes": "Sequential dictionary attempts against SSH daemon on bastion-edge-02.",
+        "step": 2,
+        "eventAt": "2026-12-31 02:15 UTC",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:15:00.000Z"
+      },
+      {
+        "id": "qa-node-success-ssh",
+        "definitionId": "evidence.authentication.successful_login",
+        "type": "authentication_event",
+        "label": "Successful SSH Login (svc-backup)",
+        "state": "confirmed_malicious",
+        "position": { "x": 640, "y": 60 },
+        "fields": {
+          "protocol": "ssh",
+          "result": "success",
+          "source_ip": "198.51.100.42",
+          "target_users": ["svc-backup"],
+          "timestamp": "2026-12-31T02:30:00.000Z"
+        },
+        "notes": "Password login succeeded for svc-backup outside maintenance window.",
+        "step": 3,
+        "eventAt": "2026-12-31 02:30 UTC",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:20:00.000Z"
+      },
+      {
+        "id": "qa-node-user",
+        "definitionId": "evidence.identity.user",
+        "type": "user",
+        "label": "svc-backup",
+        "state": "suspicious",
+        "position": { "x": 640, "y": 240 },
+        "fields": {
+          "username": "svc-backup",
+          "is_privileged": true
+        },
+        "notes": "Service account with sudoers entry for backup scripts; password auth should be disabled.",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:22:00.000Z"
+      },
+      {
+        "id": "qa-node-host",
+        "definitionId": "evidence.identity.host",
+        "type": "host",
+        "label": "bastion-edge-02 (192.0.2.15)",
+        "state": "observed",
+        "position": { "x": 60, "y": 240 },
+        "fields": {
+          "hostname": "bastion-edge-02",
+          "internet_facing": true
+        },
+        "notes": "DMZ SSH bastion host on 192.0.2.15 (RFC 5737 TEST-NET-1).",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:25:00.000Z"
+      },
+      {
+        "id": "qa-node-t1078",
+        "definitionId": "T1078",
+        "type": "mitre_technique",
+        "label": "T1078 Valid Accounts",
+        "state": "suspicious",
+        "position": { "x": 940, "y": 60 },
+        "fields": {},
+        "notes": "Compromised service account credentials used for interactive SSH session.",
+        "step": 3,
+        "eventAt": "2026-12-31 02:30 UTC",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:30:00.000Z"
+      },
+      {
+        "id": "qa-node-t1059",
+        "definitionId": "T1059",
+        "type": "mitre_technique",
+        "label": "T1059 Command and Scripting Interpreter",
+        "state": "observed",
+        "position": { "x": 940, "y": 240 },
+        "fields": {},
+        "notes": "Post-auth shell commands observed: id, uname -a, cat /etc/passwd.",
+        "step": 4,
+        "eventAt": "2026-12-31 02:34 UTC",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:35:00.000Z"
+      },
+      {
+        "id": "qa-node-t1098",
+        "definitionId": "T1098",
+        "type": "mitre_technique",
+        "label": "T1098 Account Manipulation",
+        "state": "false_positive",
+        "position": { "x": 940, "y": 420 },
+        "fields": {},
+        "notes": "SSH authorized_keys update was verified as scheduled Ansible rotation by j.silva.",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:40:00.000Z"
+      },
+      {
+        "id": "qa-node-note",
+        "definitionId": "analyst_note",
+        "type": "analyst_note",
+        "label": "Containment Action",
+        "state": "observed",
+        "position": { "x": 340, "y": 420 },
+        "fields": {},
+        "notes": "Blocked 198.51.100.42 at perimeter firewall and rotated svc-backup credentials.",
+        "step": 5,
+        "eventAt": "2026-12-31 02:55 UTC",
+        "createdAt": "2026-12-31T08:00:00.000Z",
+        "updatedAt": "2026-12-31T08:55:00.000Z"
+      }
+    ],
+    "edges": [
+      {
+        "id": "qa-edge-1",
+        "source": "qa-node-ip-ext",
+        "target": "qa-node-failed-ssh",
+        "type": "authenticated_from",
+        "label": "authenticated_from",
+        "automatic": false,
+        "explanation": "All 142 failed SSH attempts originated from 198.51.100.42."
+      },
+      {
+        "id": "qa-edge-2",
+        "source": "qa-node-failed-ssh",
+        "target": "qa-node-t1110-001",
+        "type": "maps_to",
+        "label": "maps_to",
+        "automatic": false,
+        "explanation": "High-rate password failures map to MITRE T1110.001."
+      },
+      {
+        "id": "qa-edge-3",
+        "source": "qa-node-failed-ssh",
+        "target": "qa-node-success-ssh",
+        "type": "occurred_before",
+        "label": "occurred_before",
+        "automatic": false,
+        "explanation": "Successful login occurred 18 minutes after brute force began."
+      },
+      {
+        "id": "qa-edge-4",
+        "source": "qa-node-success-ssh",
+        "target": "qa-node-user",
+        "type": "targeted",
+        "label": "targeted",
+        "automatic": false,
+        "explanation": "Session authenticated as svc-backup."
+      },
+      {
+        "id": "qa-edge-5",
+        "source": "qa-node-success-ssh",
+        "target": "qa-node-t1078",
+        "type": "maps_to",
+        "label": "maps_to",
+        "automatic": false,
+        "explanation": "Valid service account credentials used for remote login."
+      },
+      {
+        "id": "qa-edge-6",
+        "source": "qa-node-t1078",
+        "target": "qa-node-t1059",
+        "type": "occurred_before",
+        "label": "occurred_before",
+        "automatic": false,
+        "explanation": "Interactive shell enumeration followed immediately after login."
+      },
+      {
+        "id": "qa-edge-7",
+        "source": "qa-node-failed-ssh",
+        "target": "qa-node-host",
+        "type": "executed_on",
+        "label": "executed_on",
+        "automatic": false,
+        "explanation": "SSH daemon logs collected from bastion-edge-02."
+      }
+    ]
+  },
+  "hypotheses": [],
+  "timeline": [],
+  "report": {
+    "analystNotes": "Coordinate with infrastructure team to enforce key-only SSH auth on all DMZ bastions.",
+    "recommendations": [
+      "Disable SSH password authentication on bastion-edge-02",
+      "Restrict svc-backup to non-interactive forced commands"
+    ]
+  }
+}
