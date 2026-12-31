@@ -23,20 +23,20 @@ passos. Roda inteiramente no navegador: sem login, sem backend, nada sai da máq
 
 ## Mapa do código
 
-| Pasta | O que tem |
-| --- | --- |
-| `src/app` | Composição da aplicação: `App.tsx`, barra superior, painel direito, redimensionamento, idioma e tema |
-| `src/shared` | Tipos, i18n (pt/en/de), tema e utilitários compartilhados — sem UI de feature |
-| `src/features/canvas` | Canvas visual (React Flow), biblioteca, nós customizados, exportação/importação (imagem, PDF, PPTX, CSV, layer do Navigator) |
-| `src/features/knowledge-base` | Carregador + validador (JSON Schema/Zod) da base de conhecimento — não conhece React |
-| `src/features/correlation` | Motor de correlação puro: operadores, pontuação, explicações, inferência de relações e sugestões de casos |
-| `src/features/hypotheses` | Painel de hipóteses |
-| `src/features/use-cases` | Casos de uso: painel, card, importação/exportação e armazenamento local dos seus próprios |
-| `src/features/investigation` | Estado da investigação (Zustand), repositório (Dexie/IndexedDB), score, casos de demonstração |
-| `src/features/report` | Relatório executivo (HTML → PDF/PNG/PPTX) |
-| `src/features/timeline` | Linha do tempo do ataque |
-| `public/data` | Base de conhecimento em JSON (técnicas, evidências, hipóteses, verificações, casos, relações) + JSON Schemas |
-| `scripts` | Scripts de build/CI: `validate-knowledge.ts` e `import-mitre.ts` |
+| Pasta                         | O que tem                                                                                                                    |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src/app`                     | Composição da aplicação: `App.tsx`, barra superior, painel direito, redimensionamento, idioma e tema                         |
+| `src/shared`                  | Tipos, i18n (pt/en/de), tema e utilitários compartilhados — sem UI de feature                                                |
+| `src/features/canvas`         | Canvas visual (React Flow), biblioteca, nós customizados, exportação/importação (imagem, PDF, PPTX, CSV, layer do Navigator) |
+| `src/features/knowledge-base` | Carregador + validador (JSON Schema/Zod) da base de conhecimento — não conhece React                                         |
+| `src/features/correlation`    | Motor de correlação puro: operadores, pontuação, explicações, inferência de relações e sugestões de casos                    |
+| `src/features/hypotheses`     | Painel de hipóteses                                                                                                          |
+| `src/features/use-cases`      | Casos de uso: painel, card, importação/exportação e armazenamento local dos seus próprios                                    |
+| `src/features/investigation`  | Estado da investigação (Zustand), repositório (Dexie/IndexedDB), score, casos de demonstração                                |
+| `src/features/report`         | Relatório executivo (HTML → PDF/PNG/PPTX)                                                                                    |
+| `src/features/timeline`       | Linha do tempo do ataque                                                                                                     |
+| `public/data`                 | Base de conhecimento em JSON (técnicas, evidências, hipóteses, verificações, casos, relações) + JSON Schemas                 |
+| `scripts`                     | Scripts de build/CI: `validate-knowledge.ts` e `import-mitre.ts`                                                             |
 
 Regra de dependência: a interface não fala direto com o IndexedDB nem com a base de conhecimento — passa pelo
 repositório (`features/investigation/repository`) e pelo carregador (`features/knowledge-base`). O motor de

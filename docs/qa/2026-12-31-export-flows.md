@@ -1,7 +1,7 @@
 # QA — Fluxos de Exportação e Apresentação (2026-12-31)
 
 - **Escopo:** Fluxos de importação de investigação fictícia, linha do tempo do ataque, modo apresentação, menu de compartilhamento/exportação e saídas geradas (PNG/JPG/PDF/PPTX/CSV/JSON/ATT&CK Navigator).
-- **Fixture utilizada:** [`docs/qa/fixture-investigation.json`](./fixture-investigation.json) (investigação fictícia `CASE-2026-0412` — *Unauthorized SSH Access on bastion-edge-02*, IPs RFC 5737 TEST-NET-1/2).
+- **Fixture utilizada:** [`docs/qa/fixture-investigation.json`](./fixture-investigation.json) (investigação fictícia `CASE-2026-0412` — _Unauthorized SSH Access on bastion-edge-02_, IPs RFC 5737 TEST-NET-1/2).
 - **Evidências iniciais:** 6 capturas em [`docs/qa/img/`](./img/).
 
 ---
@@ -83,38 +83,39 @@
 ## 3. Testes extras em Chrome Headless
 
 Executados com `/usr/bin/google-chrome` (headless) via Playwright (`playwright-core`) sobre `vite` em `http://127.0.0.1:5179/`, viewport `1440×900`, importando `docs/qa/fixture-investigation.json`.
+
 - **Erros de console:** `0`
 - **Exceções de página (`pageerror`):** `0`
 
 ### 3.1 Verificações de UI e Layout
 
-| Verificação | Resultado medido | Status |
-| --- | --- | --- |
-| Overflow das abas do painel direito (`.right-panel__tabs`) | `panelWidth: 320px`, `tabsClientWidth: 319px`, `tabsScrollWidth: 361px` (`overflows: true`) | **Falha** |
+| Verificação                                                          | Resultado medido                                                                                                                                                                        | Status                 |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Overflow das abas do painel direito (`.right-panel__tabs`)           | `panelWidth: 320px`, `tabsClientWidth: 319px`, `tabsScrollWidth: 361px` (`overflows: true`)                                                                                             | **Falha**              |
 | Popover de exportação (`.share-menu__list`) com Timeline **fechada** | `railOverflowY: "auto"`, `railOverflowX: "auto"`, `railScrollHeight: 923 > railClientHeight: 657`, `hitInsideList: false` (`elementFromPoint` retorna `DIV.react-flow__pane selection`) | **Falha (bloqueante)** |
-| Popover de exportação (`.share-menu__list`) com Timeline **aberta** | `railOverflowY: "auto"`, `railOverflowX: "auto"`, `railScrollHeight: 923 > railClientHeight: 326`, `hitInsideList: false` (`elementFromPoint` retorna `DIV.react-flow__pane selection`) | **Falha (bloqueante)** |
+| Popover de exportação (`.share-menu__list`) com Timeline **aberta**  | `railOverflowY: "auto"`, `railOverflowX: "auto"`, `railScrollHeight: 923 > railClientHeight: 326`, `hitInsideList: false` (`elementFromPoint` retorna `DIV.react-flow__pane selection`) | **Falha (bloqueante)** |
 
 ### 3.2 Matriz de Exportação (acionada via DOM `.click()` para contornar o clipping do popover)
 
-| Modelo | Formato | Arquivo baixado | Tamanho (bytes) | Magic bytes | Observação |
-| --- | --- | --- | ---: | --- | --- |
-| Data | JSON | `Unauthorized SSH Access on bastion-edge-02.json` | 11 156 | TEXT/JSON | JSON válido |
-| Data | CSV | `Unauthorized SSH Access on bastion-edge-02.csv` | 4 377 | TEXT/CSV | 22 linhas, cabeçalho `kind,step,time,type,label,state,from,to,connections,notes` |
-| Data | ATT&CK Navigator | `Unauthorized SSH Access on bastion-edge-02 - navigator.json` | 2 863 | TEXT/JSON | JSON válido; 8 entradas de técnica (T1078 repetida por tática, T1098 com `score: 0`) |
-| Canvas only | PNG | `Unauthorized SSH Access on bastion-edge-02.png` | 277 773 | `PNG` | OK |
-| Canvas only | JPG | `Unauthorized SSH Access on bastion-edge-02.jpg` | 255 301 | `JPEG` | OK |
-| Canvas only | PDF | `Unauthorized SSH Access on bastion-edge-02.pdf` | 188 232 | `PDF` | OK |
-| Canvas only | PowerPoint slide | `Unauthorized SSH Access on bastion-edge-02.pptx` | 322 625 | `ZIP/PPTX` | OK |
-| Timeline only | PNG | `Unauthorized SSH Access on bastion-edge-02.png` | 88 600 | `PNG` | OK |
-| Timeline only | JPG | `Unauthorized SSH Access on bastion-edge-02.jpg` | 88 600 | **`PNG`** | **Falha:** arquivo `.jpg` contém bytes PNG |
-| Canvas and timeline | PNG | `Unauthorized SSH Access on bastion-edge-02.png` | 392 346 | `PNG` | OK (com ressalvas visuais da Seção 1.6) |
-| Canvas and timeline | JPG | `Unauthorized SSH Access on bastion-edge-02.jpg` | 966 454 | **`PNG`** | **Falha:** arquivo `.jpg` contém bytes PNG |
-| Canvas and timeline | PDF | `Unauthorized SSH Access on bastion-edge-02.pdf` | 256 783 | `PDF` | OK |
-| Canvas and timeline | PowerPoint slide | `Unauthorized SSH Access on bastion-edge-02.pptx` | 416 285 | `ZIP/PPTX` | OK |
-| Executive report | PNG | `Unauthorized SSH Access on bastion-edge-02.png` | 378 370 | `PNG` | OK (com ressalvas de conteúdo da Seção 1.5) |
-| Executive report | JPG | `Unauthorized SSH Access on bastion-edge-02.jpg` | 378 370 | **`PNG`** | **Falha:** arquivo `.jpg` contém bytes PNG |
-| Executive report | PDF | `Unauthorized SSH Access on bastion-edge-02.pdf` | 295 697 | `PDF` | OK |
-| Executive report | PowerPoint slide | `Unauthorized SSH Access on bastion-edge-02.pptx` | 423 223 | `ZIP/PPTX` | OK |
+| Modelo              | Formato          | Arquivo baixado                                               | Tamanho (bytes) | Magic bytes | Observação                                                                           |
+| ------------------- | ---------------- | ------------------------------------------------------------- | --------------: | ----------- | ------------------------------------------------------------------------------------ |
+| Data                | JSON             | `Unauthorized SSH Access on bastion-edge-02.json`             |          11 156 | TEXT/JSON   | JSON válido                                                                          |
+| Data                | CSV              | `Unauthorized SSH Access on bastion-edge-02.csv`              |           4 377 | TEXT/CSV    | 22 linhas, cabeçalho `kind,step,time,type,label,state,from,to,connections,notes`     |
+| Data                | ATT&CK Navigator | `Unauthorized SSH Access on bastion-edge-02 - navigator.json` |           2 863 | TEXT/JSON   | JSON válido; 8 entradas de técnica (T1078 repetida por tática, T1098 com `score: 0`) |
+| Canvas only         | PNG              | `Unauthorized SSH Access on bastion-edge-02.png`              |         277 773 | `PNG`       | OK                                                                                   |
+| Canvas only         | JPG              | `Unauthorized SSH Access on bastion-edge-02.jpg`              |         255 301 | `JPEG`      | OK                                                                                   |
+| Canvas only         | PDF              | `Unauthorized SSH Access on bastion-edge-02.pdf`              |         188 232 | `PDF`       | OK                                                                                   |
+| Canvas only         | PowerPoint slide | `Unauthorized SSH Access on bastion-edge-02.pptx`             |         322 625 | `ZIP/PPTX`  | OK                                                                                   |
+| Timeline only       | PNG              | `Unauthorized SSH Access on bastion-edge-02.png`              |          88 600 | `PNG`       | OK                                                                                   |
+| Timeline only       | JPG              | `Unauthorized SSH Access on bastion-edge-02.jpg`              |          88 600 | **`PNG`**   | **Falha:** arquivo `.jpg` contém bytes PNG                                           |
+| Canvas and timeline | PNG              | `Unauthorized SSH Access on bastion-edge-02.png`              |         392 346 | `PNG`       | OK (com ressalvas visuais da Seção 1.6)                                              |
+| Canvas and timeline | JPG              | `Unauthorized SSH Access on bastion-edge-02.jpg`              |         966 454 | **`PNG`**   | **Falha:** arquivo `.jpg` contém bytes PNG                                           |
+| Canvas and timeline | PDF              | `Unauthorized SSH Access on bastion-edge-02.pdf`              |         256 783 | `PDF`       | OK                                                                                   |
+| Canvas and timeline | PowerPoint slide | `Unauthorized SSH Access on bastion-edge-02.pptx`             |         416 285 | `ZIP/PPTX`  | OK                                                                                   |
+| Executive report    | PNG              | `Unauthorized SSH Access on bastion-edge-02.png`              |         378 370 | `PNG`       | OK (com ressalvas de conteúdo da Seção 1.5)                                          |
+| Executive report    | JPG              | `Unauthorized SSH Access on bastion-edge-02.jpg`              |         378 370 | **`PNG`**   | **Falha:** arquivo `.jpg` contém bytes PNG                                           |
+| Executive report    | PDF              | `Unauthorized SSH Access on bastion-edge-02.pdf`              |         295 697 | `PDF`       | OK                                                                                   |
+| Executive report    | PowerPoint slide | `Unauthorized SSH Access on bastion-edge-02.pptx`             |         423 223 | `ZIP/PPTX`  | OK                                                                                   |
 
 ---
 
