@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { getNodesBounds, useReactFlow } from '@xyflow/react'
 import { useInvestigationStore } from '../../investigation/store/investigationStore'
 import { renderCanvasImage, toFileName, type RenderedImage } from '../export/canvasImage'
@@ -75,15 +76,46 @@ export function ShareMenu({ onStatus, knowledgeBase }: ShareMenuProps) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [model, setModel] = useState<ExportModel | 'data'>('canvas')
-  const rootRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const trigger = triggerRef.current
+    const menu = menuRef.current
+    if (!open || !trigger || !menu) return
+
+    const positionMenu = () => {
+      const anchor = trigger.getBoundingClientRect()
+      const gap = 6
+      menu.style.left = `${Math.max(gap, Math.min(anchor.right + gap, window.innerWidth - menu.offsetWidth - gap))}px`
+      menu.style.top = `${Math.max(gap, Math.min(anchor.top, window.innerHeight - menu.offsetHeight - gap))}px`
+    }
+
+    positionMenu()
+    menu.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true })
+    const observer = new ResizeObserver(positionMenu)
+    observer.observe(menu)
+    window.addEventListener('resize', positionMenu)
+    document.addEventListener('scroll', positionMenu, true)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', positionMenu)
+      document.removeEventListener('scroll', positionMenu, true)
+    }
+  }, [open])
 
   useEffect(() => {
     if (!open) return
     function handlePointerDown(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as globalThis.Node)) setOpen(false)
+      const target = event.target as Node
+      if (!triggerRef.current?.contains(target) && !menuRef.current?.contains(target))
+        setOpen(false)
     }
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') {
+        setOpen(false)
+        triggerRef.current?.focus()
+      }
     }
     document.addEventListener('pointerdown', handlePointerDown)
     document.addEventListener('keydown', handleKeyDown)
@@ -142,28 +174,31 @@ export function ShareMenu({ onStatus, knowledgeBase }: ShareMenuProps) {
     )
   }
 
-  async function canvasImage(format: PictureFormat): Promise<RenderedImage> {
+  async function canvasImage(format: 'png' | 'jpeg'): Promise<RenderedImage> {
     const viewport = document.querySelector<HTMLElement>('.react-flow__viewport')
     if (!viewport) throw new Error('The canvas is not on screen.')
     return renderCanvasImage({
       element: viewport,
       bounds: getNodesBounds(getNodes()),
       backgroundColor: getComputedStyle(document.body).backgroundColor,
-      format: format === 'jpg' ? 'jpeg' : 'png',
+      format,
     })
   }
 
   async function sharePicture(format: PictureFormat) {
     const canvasBackground = getComputedStyle(document.body).backgroundColor
+    // Keep intermediate images lossless when composing a single sheet.
+    const imageFormat = format === 'jpg' && model !== 'both' ? 'jpeg' : 'png'
     const images: RenderedImage[] = []
 
-    if (model === 'canvas' || model === 'both') images.push(await canvasImage(format))
+    if (model === 'canvas' || model === 'both') images.push(await canvasImage(imageFormat))
     // The sequence and the report are printed on white: they are documents,
     // not screenshots, and a dark theme has no place in a briefing pack.
     if (model === 'timeline' || model === 'both') {
-      images.push(await captureHtml(reportHtml(TIMELINE_SHEET), '#ffffff'))
+      images.push(await captureHtml(reportHtml(TIMELINE_SHEET), '#ffffff', imageFormat))
     }
-    if (model === 'report') images.push(await captureHtml(reportHtml(FULL_REPORT), '#ffffff'))
+    if (model === 'report')
+      images.push(await captureHtml(reportHtml(FULL_REPORT), '#ffffff', imageFormat))
 
     await deliver(images, format, title, model === 'canvas' ? canvasBackground : '#ffffff')
   }
@@ -216,9 +251,10 @@ export function ShareMenu({ onStatus, knowledgeBase }: ShareMenuProps) {
   const hint = MODELS.find((entry) => entry.model === model)!.hintKey
 
   return (
-    <div className="share-menu" ref={rootRef}>
+    <div className="share-menu">
       <button
         type="button"
+        ref={triggerRef}
         className="tool-rail__button"
         onClick={() => setOpen((value) => !value)}
         disabled={nodeCount === 0 || busy}
@@ -240,35 +276,47 @@ export function ShareMenu({ onStatus, knowledgeBase }: ShareMenuProps) {
         </svg>
       </button>
 
-      {open && (
-        <div className="share-menu__list" role="menu" aria-label={t('export.share')}>
-          <p className="share-menu__heading">{t('export.what')}</p>
-          <div className="share-menu__models" role="group" aria-label={t('export.what')}>
-            {MODELS.map((entry) => (
-              <button
-                key={entry.model}
-                type="button"
-                className={`share-menu__model${model === entry.model ? ' share-menu__model--active' : ''}`}
-                aria-pressed={model === entry.model}
-                onClick={() => setModel(entry.model)}
-              >
-                {t(entry.labelKey)}
-              </button>
-            ))}
-          </div>
+      {open &&
+        createPortal(
+          <div
+            ref={menuRef}
+            className="share-menu__list"
+            role="menu"
+            aria-label={t('export.share')}
+          >
+            <p className="share-menu__heading">{t('export.what')}</p>
+            <div className="share-menu__models" role="group" aria-label={t('export.what')}>
+              {MODELS.map((entry) => (
+                <button
+                  key={entry.model}
+                  type="button"
+                  className={`share-menu__model${model === entry.model ? ' share-menu__model--active' : ''}`}
+                  aria-pressed={model === entry.model}
+                  onClick={() => setModel(entry.model)}
+                >
+                  {t(entry.labelKey)}
+                </button>
+              ))}
+            </div>
 
-          <p className="share-menu__hint">{t(hint)}</p>
+            <p className="share-menu__hint">{t(hint)}</p>
 
-          <p className="share-menu__heading">{t('export.format')}</p>
-          <div className="share-menu__formats">
-            {formats.map(({ format, labelKey }) => (
-              <button key={format} type="button" role="menuitem" onClick={() => void share(format)}>
-                {t(labelKey)}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+            <p className="share-menu__heading">{t('export.format')}</p>
+            <div className="share-menu__formats">
+              {formats.map(({ format, labelKey }) => (
+                <button
+                  key={format}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => void share(format)}
+                >
+                  {t(labelKey)}
+                </button>
+              ))}
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   )
 }

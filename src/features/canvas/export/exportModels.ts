@@ -52,7 +52,11 @@ export async function captureElement(
  * Off-screen rather than hidden: `display: none` has no layout, and an element
  * with no layout has nothing to photograph.
  */
-export async function captureHtml(html: string, backgroundColor: string): Promise<RenderedImage> {
+export async function captureHtml(
+  html: string,
+  backgroundColor: string,
+  format: 'png' | 'jpeg',
+): Promise<RenderedImage> {
   const host = document.createElement('div')
   host.style.position = 'fixed'
   host.style.top = '0'
@@ -66,7 +70,7 @@ export async function captureHtml(html: string, backgroundColor: string): Promis
     // Web fonts land after layout; without this the capture can catch the
     // fallback face mid-swap and come out with the wrong metrics.
     if (document.fonts?.ready) await document.fonts.ready
-    return await captureElement(target, backgroundColor)
+    return await captureElement(target, backgroundColor, format)
   } finally {
     host.remove()
   }
@@ -81,6 +85,7 @@ export async function captureHtml(html: string, backgroundColor: string): Promis
 export async function stackImages(
   images: RenderedImage[],
   backgroundColor: string,
+  format: 'png' | 'jpg',
 ): Promise<RenderedImage> {
   if (images.length === 1) return images[0]
 
@@ -106,7 +111,11 @@ export async function stackImages(
     y += image.height + GAP
   }
 
-  return { dataUrl: canvas.toDataURL('image/png'), width, height }
+  return {
+    dataUrl: canvas.toDataURL(format === 'jpg' ? 'image/jpeg' : 'image/png', 0.95),
+    width,
+    height,
+  }
 }
 
 /** Hands a composition to the browser in the shape the analyst asked for. */
@@ -117,7 +126,7 @@ export async function deliver(
   backgroundColor: string,
 ): Promise<void> {
   if (format === 'png' || format === 'jpg') {
-    const single = await stackImages(images, backgroundColor)
+    const single = await stackImages(images, backgroundColor, format)
     download(single.dataUrl, toFileName(title, format))
     return
   }
