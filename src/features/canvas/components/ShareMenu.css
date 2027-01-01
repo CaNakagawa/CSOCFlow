@@ -4,11 +4,13 @@
 
 /* Opens to the side: the rail is a narrow column against the canvas edge. */
 .share-menu__list {
-  position: absolute;
-  left: calc(100% + 6px);
-  top: 0;
-  z-index: 10;
-  min-width: 168px;
+  position: fixed;
+  box-sizing: border-box;
+  width: min(250px, calc(100vw - 12px));
+  max-height: calc(100dvh - 12px);
+  overflow: auto;
+  z-index: 50;
+  gap: 2px;
   display: flex;
   flex-direction: column;
   padding: 4px;
@@ -34,11 +36,6 @@
 .share-menu__list button:hover {
   background: var(--hover-bg);
   color: var(--accent);
-}
-
-.share-menu__list {
-  min-width: 250px;
-  gap: 2px;
 }
 
 .share-menu__heading {
