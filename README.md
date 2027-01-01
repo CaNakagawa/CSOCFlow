@@ -277,16 +277,15 @@ Melhor dizer o que ainda não existe do que deixar você descobrir sozinho:
 - **Cobertura da base**: das 706 técnicas da biblioteca, 18 têm conteúdo didático curado e tradução completa; as
   demais trazem apenas os dados oficiais do MITRE, em inglês. Há 2 casos de uso, 1 hipótese e 2 verificações
   prontos.
-- **Não há geração de relatório em Markdown nem linha do tempo visual** — os dois estão no roadmap.
+- **Não há geração de relatório em Markdown** — o relatório executivo sai em PDF, PPTX, PNG ou JPG.
 - **Não há colaboração em tempo real.** Sem backend não dá: duas pessoas editando o mesmo canvas ao vivo exigiriam
   no mínimo um servidor de sinalização. Por ora, a troca é assíncrona, pelo JSON exportado.
-- **Não há testes end-to-end** ainda (a suíte unitária tem 404 testes em 39 arquivos).
+- **Não há testes end-to-end** ainda (a suíte unitária tem 423 testes em 43 arquivos).
 
 ## Roadmap
 
-Próximos marcos: relatório automático + linha do tempo visual; depois testes end-to-end, acessibilidade e mais
-casos de demonstração. Mais adiante: criação de padrões investigativos pela própria interface e integrações com
-SIEM/EDR.
+Próximos marcos: testes end-to-end, acessibilidade e mais casos de demonstração. Mais adiante: geração de relatório
+em Markdown, criação de padrões investigativos pela própria interface e integrações com SIEM/EDR.
 
 ## Contribuindo
 
